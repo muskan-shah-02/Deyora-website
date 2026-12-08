@@ -178,6 +178,36 @@ The rows of "The story" above hold. These add the rest of /dokydoc#orders. (In t
 | Brain Health shows whether you can trust what DokyDoc says today; the weekly brief shows on screen what changed, what crossed the line and what it could not see | `frontend/lib/brain-health-copy.ts:113-114`; `frontend/lib/brief-copy.ts:30-31` |
 | Reading a company's own ERP exports and documents into it is coming, with no date | The story's rows above |
 
+## Works with TallyPrime reports (`lib/tally.ts`; /tally, the home page's band, the footer) — PREPARED, NOT LIVE
+
+The founder's request of 8 Dec 2026 ("please put something regarding Tally"), so that a manufacturer or trader on
+TallyPrime sees at once that DokyDoc reads their reports, and how. **Every row is true only once DokyDoc release 2.3
+is live.** Until then `lib/tally.json` says `"live": false`: /tally answers 404, and the home page's band, the
+footer link and the sitemap entry are left out (`NEXT_PUBLIC_PREVIEW_TALLY=1` shows them in a review build only).
+Set it to true in the website push after release 2.3, never before. The facts are the five set out for release 2.3
+in the brief of 8 Dec 2026; the product's file and line references are added in the commit that sets the flag.
+**In that same push**, the lines that still say a company's own records are coming (`STORY.today`, `STORY.steps`,
+`STORY.coming` in `lib/story.ts`, read by /llms.txt, and this register's opening paragraph) must be brought into
+line, or the site says two different things.
+
+| Claim | Source |
+|---|---|
+| You upload the reports TallyPrime already gives you (for example Sales Order Outstandings, the Sales Register, the Stock Summary, Purchase Order Outstandings) as Excel or CSV, saved straight from TallyPrime, with no reformatting | Release 2.3, fact 1 of the brief |
+| DokyDoc reads them as TallyPrime writes them: the title lines, the "As on" date, Indian number grouping, DD/MM/YYYY dates. "12,50,000" only shows what the grouping looks like; it is no company's figure | Release 2.3, fact 1 |
+| It reads pending quantity, so it knows which order lines are still owed; an item kept in several godowns; one invoice that delivers lines of several orders | Release 2.3, fact 2 |
+| "It checks your reports against each other and shows only what doesn't match, with the record behind each one" | The story's line (`STORY.line`, rows above) said of the uploaded reports; no check, result or figure is named |
+| When something cannot be checked from the files, it says so plainly and names the report to send, instead of showing an all-clear | Release 2.3, fact 3; the trust row "It says 'not checked' instead of guessing" (above) |
+| A file saved again in another format (dates turned month-first, characters changed) is refused with the reason, instead of being read wrongly; hence "Upload the file just as TallyPrime saved it" | Release 2.3, fact 4 |
+| DokyDoc also reads exports from SAP, SAP Business One, Microsoft Dynamics 365 Business Central and Busy, and your own sheets | Release 2.3, fact 5 |
+| "DokyDoc does not connect to TallyPrime and changes nothing in it: you save the reports and upload them" | Fact 1 (the reports come in as files the company uploads); "Changes nothing in your ERP" (`core/third_party_writes.py`, the story's rows above) |
+| "TallyPrime is a product of Tally Solutions. DokyDoc is a product of Deyora Intelligence; it is not made or endorsed by Tally Solutions." | The name TallyPrime is used only to say whose reports DokyDoc reads; the site shows no Tally logo |
+| "Get started" and "Book a demo" | The calls to action registered above (`CTA` in `lib/story.ts`) |
+
+Never said, here or anywhere on the site: a live or automatic connection to Tally; a Tally plugin, add-on or TDL;
+"certified", "verified" or "tested with" TallyPrime, by Tally Solutions or on real company data; any partnership;
+any check result, speed, accuracy or saving; any price or free offer that is not already on the site; any security
+certificate.
+
 ## Personas (`lib/personas.ts`)
 
 The home page speaks to whoever the visitor says they are. Every line in the

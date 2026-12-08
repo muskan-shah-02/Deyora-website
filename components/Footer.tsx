@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { company, DOKYDOC, DOKYDOC_HOME_LIVE, dokydocLink, productPage } from "@/lib/site";
 import { CTA } from "@/lib/story";
+import { TALLY, TALLY_SHOWN } from "@/lib/tally";
 import { DeyoraMark } from "@/components/ui";
 import { ForgetMe } from "@/components/Visitor";
 
@@ -34,6 +35,8 @@ export default function Footer() {
                   { href: productPage("orders"), label: "DokyDoc for orders and invoices" },
                   { href: dokydocLink(DOKYDOC.home), label: "dokydoc.com", external: true },
                 ]),
+            // Works with TallyPrime reports: shown once lib/tally.json says live, after DokyDoc release 2.3.
+            ...(TALLY_SHOWN ? [{ href: TALLY.path, label: TALLY.name }] : []),
             { href: CTA.demo.href, label: CTA.demo.label },
             { href: DOKYDOC.security, label: "DokyDoc security", external: true },
           ]}

@@ -3,6 +3,7 @@ import { company, DOKYDOC, people } from "@/lib/site";
 import { CTA } from "@/lib/story";
 import { BRAND_LINE, HERO_LINES, HOME } from "@/lib/home";
 import { MANIFESTO, MANIFESTO_SHOWN } from "@/lib/manifesto";
+import { TALLY, TALLY_SHOWN } from "@/lib/tally";
 import { pageMeta } from "@/lib/meta";
 import { Eyebrow, Section } from "@/components/ui";
 import { WhaleScene, WhaleSceneCompact } from "@/components/Whale";
@@ -111,6 +112,34 @@ export default function Home() {
           </div>
         </div>
       </Section>
+
+      {/* ── Works with TallyPrime reports (shown once lib/tally.json says live, after DokyDoc release 2.3) ── */}
+      {TALLY_SHOWN ? (
+        <Section id="tally" labelledBy="tally-title" className="!pt-0">
+          <div className="card grid gap-10 p-7 sm:p-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14" data-reveal>
+            <div>
+              <Eyebrow>{TALLY.home.eyebrow}</Eyebrow>
+              <h2 id="tally-title" className="h-section mt-5">
+                {TALLY.home.title}
+              </h2>
+              <p className="lede mt-6">{TALLY.home.line}</p>
+              <p className="mt-8">
+                <Link href={TALLY.path} className="link-arrow">
+                  {TALLY.home.more} <span aria-hidden="true">→</span>
+                </Link>
+              </p>
+            </div>
+            <ul className="grid content-center gap-5">
+              {TALLY.home.points.map((p) => (
+                <li key={p} className="flex gap-3 text-[16px] leading-relaxed text-text-soft">
+                  <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Section>
+      ) : null}
 
       {/* ── What we believe ──────────────────────────────────── */}
       <Section className="bg-paper-deep" labelledBy="beliefs-title">

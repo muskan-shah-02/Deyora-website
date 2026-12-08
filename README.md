@@ -30,6 +30,7 @@ app/
   dokydoc/page.tsx       DokyDoc: what it does today, the Boardroom, DokyBrain (in development), pricing, security
   about/page.tsx         Founder's note, the people behind Deyora, how we build, company facts
   contact/               The contact form (Netlify Forms) with its notice at collection
+  tally/page.tsx         Works with TallyPrime reports (shown once lib/tally.json says live, after DokyDoc release 2.3)
   privacy/page.tsx       Website privacy notice
   opengraph-image.tsx    Social sharing image
   icon.png, apple-icon.png
