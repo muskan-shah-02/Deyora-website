@@ -208,6 +208,37 @@ Never said, here or anywhere on the site: a live or automatic connection to Tall
 any check result, speed, accuracy or saving; any price or free offer that is not already on the site; any security
 certificate.
 
+## The home page from release 2.3 (`lib/home23.ts`, `components/Home23.tsx`, `components/OrdersPreview.tsx`, `components/Faq.tsx`) — PREPARED, NOT LIVE
+
+The founder, 10 Dec 2026: "make its UI and website and everything more user attractive and engaging based on our new
+code we are going to release 2.3". It leads with the one job of the approved 6 Dec memo (board answer a193). It shows
+only where `TALLY_SHOWN` is true (lib/tally.json "live" after release 2.3, or a review build); until then the home page
+is a153's (`HomeNow` in `app/page.tsx`). Checked on 10 Dec 2026 against dokydoc `claude/elegant-cori-adwizf` f9f1a25bd
+(release 2.3, built, not deployed) and `origin/main` fe2e573c9 (release 2.2, deployed 7 Dec).
+
+**For the founder's decision before it goes live:** a153 made the home page about the company and its vision; this
+version leads with the product's one job and keeps the vision lower down. It also drops "Your company brain:
+connected." from the home page, because the approved 6 Dec memo cuts "company brain" as a public word (a193).
+
+| Claim | Source |
+|---|---|
+| "DokyDoc, for manufacturers on TallyPrime"; "DokyDoc reads the TallyPrime reports you already have, your orders, purchase orders and stock" | Release 2.3: Tally files go in as Tally writes them (`push_checklist_tally_readiness.md` item 2); "Orders past their promised date" and "Orders not covered" run on TallyPrime's Sales Order Outstandings (`push_checklist_2_5.md` item 1); this register's "Works with TallyPrime reports" |
+| "See the orders your stock can't cover"; "lists each order your records don't cover for its date, with the records behind it" | The check `mfg.commitment_coverage_gap`, named "Orders not covered for their date": "An order whose parts, stock or machine hours are not in your records in time for its date" (`frontend/lib/check-words.ts`); its inputs include sales order lines, stock, and purchase orders and their lines (`backend/app/brain/packs/manufacturing/demo/planted.py` line 125); "Every finding shows its record" (below, a153) |
+| "You decide what to do"; "Who decides what happens next? You do …" | `deyora.promise`, "It prepares. You decide."; the first of the three rules |
+| "Nothing to install" | The upload path needs nothing installed. The Tally program built in release 2.3 is switched off for every company and has no Windows installer (`push_checklist_release_2_3.md` section 3) |
+| "Changes nothing in TallyPrime"; "DokyDoc does not connect to TallyPrime and changes nothing in it" | `TALLY.note`, this register's "Works with TallyPrime reports". To revisit the day the Tally program is switched on for a company: it is read-only towards Tally, but it does connect |
+| "Every finding opens its record" | "Every finding shows its record", the home page's second rule (a153) |
+| The preview: "dokydoc.com · Today", "4 of your 5 checks have run on your records.", "1 needs a file you have not sent:", "Needs your decision", "at stake", "Accept", "Assign", "Not right", "See why", and the check names "Orders not covered for their date", "Orders past their date", "Shipped, billed and paid do not agree" | DokyDoc's own words: `frontend/lib/check-states-copy.ts` (`checkStatesLead`, the needs-a-file line), `frontend/lib/decision-cards-copy.ts` (`DECISIONS_HEADING`, `ACCEPT`, `ASSIGN`, `DISMISS` = "Not right", `SEE_WHY`, `AT_STAKE`), `frontend/lib/check-words.ts`. Decision cards are live for a company whose brain ledger Deyora has switched on (`push_checklist_self_serve.md` item 2) |
+| The preview's order numbers, items, dates and amounts | Invented, and labelled "Sample company · invented figures" on the screen and "A sample with invented figures" under it |
+| "The order book says yes. The godown says no." and its three records (Sales Order Outstandings, the Stock Summary, Purchase Order Outstandings); "DokyDoc reads them together and shows the order, with all three records behind it" | An illustration of the coverage check above, with the TallyPrime reports this register's "Works with TallyPrime reports" names |
+| How it works, three steps | `TALLY.steps`, this register's "Works with TallyPrime reports" |
+| "It checks records. It does not judge people." | The founder's own line (the manifesto review, Q42): "Change it to 'It checks records. It does not judge people.'" DokyDoc's checks read records (`check-words.ts`); none scores a person |
+| "Kept in the EU": "DokyDoc's server is in Helsinki, Finland, and the files you upload are stored in Frankfurt, Germany" | The Sub-processor and Connector List as published with legal set 2.2 on 7 Dec 2026 (dokydoc `origin/main` `frontend/content/legal/subprocessors-and-connectors.md`: Hetzner, Helsinki; Google Cloud Storage, Frankfurt, Live) |
+| "Says when it cannot tell" | `TALLY.honest`; release 2.3's "No false all-clear" (`push_checklist_tally_readiness.md` item 1) |
+| "Every provider, listed": each company that handles your data for us is on the published List, with what it receives | The List's table "Personal data it receives" column (dokydoc `origin/main`) |
+| FAQ: TallyPrime unchanged; which reports; where records are kept; who decides; not on TallyPrime; who you talk to | The rows above; `TALLY.others`; `HOME.talk` ("You talk to the founder") |
+| "See what's hidden." and "We bring together what your company knows, connect it to what it does, and show you what needs attention." | The brand line (a155) and the founder's sentence of 16 Oct 2026 (above, the home page section) |
+
 ## Personas (`lib/personas.ts`)
 
 The home page speaks to whoever the visitor says they are. Every line in the
