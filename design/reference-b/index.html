@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free health check | DokyDoc (design test B)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Export three reports from Tally, Busy, SAP or Dynamics and get back one page: your top five order risks, each with its rupee value. Design test, not live.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: Workbench · genre: modern-minimal · theme: the DokyDoc product kit's colours (UX-D18, UX-D19: Deyora blue #063FA1, kit red for risk; founder, 18 Dec; Vantage dealt 2/3 gave the structure only) · job: sign up · draw: f37cb3
+ * hero: Settled · nav: slab · footer: statement · imagery: the product · signature: the order book as a scan, the sweep lighting the five risks · vantage: object, product colourway
+ * axes: light/grotesk-sans/brand-blue · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a scan of points could be any survey tool; the points are the company's own order lines, their height is rupees, and only the five risks turn the product's breach red */
+/* swaps from the draw: no Pinned run and no questions rows, because the shared copy has no panel text or questions; the report is a Showcase instead */
+/* answered 58: head is 8 words and the line 23, held identical across the three test pages so only the design differs; a Hallmark-only page would cut both. The 598-word count includes the five system panels, which show one at a time once scripting runs */
+@import url("./tokens.css");
+@import url("./base.css");
+
+h1, h2, h3 {  }
+body { font-weight: 400; font-size: 1.0625rem; }
+.lead, p { color: var(--color-ink-2); }
+strong, .num { font-weight: 400; }
+
+/* banner and nav */
+.banner { background: var(--color-paper-2); color: var(--color-muted); font-size: var(--text-sm); padding-block: var(--space-xs); }
+.slab { background: var(--color-paper-3); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.slab .container { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
+.mark { display: flex; align-items: center; gap: var(--space-sm); text-decoration: none; font-weight: 400; font-size: var(--text-lg); color: var(--color-ink); }
+.mark img { width: 32px; height: 32px; border-radius: 8px; }
+
+/* controls */
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 400 var(--text-md)/1 var(--font-body); text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.btn:hover { background: var(--color-accent-hi); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.btn--line { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule-2); }
+.btn--line:hover { background: var(--color-paper-2); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+.field input:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn--sm { min-height: 40px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+
+/* corner ticks */
+.ticks { position: relative; }
+.ticks::before { content: ""; position: absolute; inset: 0; pointer-events: none; border: var(--rule-hair) solid var(--color-rule); -webkit-mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, var(--color-ink) 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, var(--color-ink) 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick)); }
+
+/* hero: Settled */
+.hero .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: center; min-height: calc(100dvh - 72px - 34px); padding-block: var(--space-xl) var(--space-2xl); }
+.hero h1 { margin-bottom: var(--space-lg); max-width: 13ch; }
+.hero .lead { margin-bottom: var(--space-xl); max-width: 40ch; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.terms { margin-top: var(--space-md); color: var(--color-muted); font-size: var(--text-sm); }
+.scan { margin: 0; }
+.scan canvas { display: block; width: 100%; aspect-ratio: 6 / 5; max-height: 600px; }
+.scan figcaption { margin-top: var(--space-sm); color: var(--color-muted); font-size: var(--text-sm); }
+
+/* sections */
+.section { padding-block: var(--section-gap-s); }
+.head { margin-bottom: var(--space-xl); }
+.head h2 { margin-bottom: var(--space-sm); }
+
+/* Showcase: the one page */
+.sheet { padding: var(--space-xl); background: var(--color-paper-3); border-radius: var(--radius-card); }
+.sheet header { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-lg); padding-bottom: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.sheet header h3 { font-weight: 400; }
+.sheet header p { color: var(--color-muted); font-size: var(--text-sm); text-align: right; }
+.risks { list-style: none; margin: 0; padding: 0; counter-reset: r; }
+.risks li { counter-increment: r; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; gap: var(--space-md); align-items: baseline; padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-lg); line-height: 1.4; color: var(--color-ink); }
+.risks li::before { content: counter(r); color: var(--color-muted); font-variant-numeric: tabular-nums; font-weight: 400; }
+.risks .num { color: var(--color-found); white-space: nowrap; }
+.sheet footer { padding-top: var(--space-md); color: var(--color-ink-2); }
+.note { margin-top: var(--space-sm); color: var(--color-muted); font-size: var(--text-sm); }
+
+/* Rows: the three reports */
+.rows { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.rows li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xs) var(--gap-columns); padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); min-height: 96px; align-items: baseline; }
+.rows h3 { font-weight: 500; }
+.path { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; color: var(--color-ink); margin-bottom: var(--space-2xs); }
+.path span { padding: var(--space-3xs) var(--space-xs); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); font-size: var(--text-sm); font-weight: 400; }
+.path i { font-style: normal; color: var(--color-muted); font-size: var(--text-sm); }
+.export { margin-top: var(--space-lg); }
+kbd { font: 400 var(--text-sm)/1 var(--font-mono); padding: var(--space-3xs) var(--space-xs); border: var(--rule-hair) solid var(--color-rule); border-bottom-width: 2px; border-radius: var(--radius-card); color: var(--color-ink); }
+
+/* the system picker */
+.systems { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-lg); }
+.systems button { min-height: 40px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); background: var(--color-paper-3); color: var(--color-muted); font: 400 var(--text-sm)/1 var(--font-body); white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.systems button:hover { color: var(--color-ink); }
+.systems button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.systems button:active { transform: translateY(1px); }
+.systems button[aria-selected="true"] { color: var(--color-accent); border-color: var(--color-focus); box-shadow: inset 0 0 0 1px var(--color-focus); }
+.systems button:disabled { opacity: 0.55; cursor: not-allowed; }
+.sys-panel + .sys-panel { margin-top: var(--space-xl); }
+.verify { margin-top: var(--space-md); color: var(--color-muted); font-size: var(--text-sm); }
+
+/* Form band */
+.band { background: var(--color-paper-2); color: var(--color-ink); }
+.band .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: start; }
+.facts { list-style: none; margin: var(--space-lg) 0 0; padding: 0; display: grid; gap: var(--space-md); }
+.facts li { color: var(--color-ink-2); max-width: 44ch; }
+.placeholder { padding: var(--space-md) var(--space-lg); color: var(--color-muted); }
+.signup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg) var(--space-md); }
+.field { display: grid; gap: var(--space-xs); font-size: var(--text-sm); font-weight: 400; color: var(--color-ink-2); }
+.field input { min-height: 52px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); background: var(--color-paper-3); color: var(--color-ink); font-size: var(--text-md); font-weight: 300; }
+.field input:hover { border-color: var(--color-muted); }
+.field input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; border-color: var(--color-focus); }
+.signup .send { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap; }
+.signup__help { min-height: 1lh; color: var(--color-ink); font-weight: 400; }
+
+/* footer: statement */
+.foot { padding-block: var(--space-3xl) var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.foot .statement { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-display-s); letter-spacing: var(--tracking-display); line-height: 1.05; color: var(--color-ink); max-width: 22ch;  }
+.foot nav { margin-top: var(--space-xl); display: flex; gap: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+
+@media (max-width: 60rem) {
+  .hero .container, .band .container, .rows li { grid-template-columns: minmax(0, 1fr); }
+  .hero .container { min-height: 0; gap: var(--space-xl); }
+  .signup { grid-template-columns: minmax(0, 1fr); }
+  .sheet { padding: var(--space-lg) var(--space-md); }
+  .risks li { grid-template-columns: 1.5rem minmax(0, 1fr); font-size: var(--text-md); }
+  .risks .num { grid-column: 2; }
+}
+</style>
+</head>
+<body>
+<div class="banner"><div class="container">Design test, not live. The health check is not offered yet, and this form sends nothing.</div></div>
+<header class="slab">
+  <div class="container">
+    <a class="mark" href="#"><img src="../assets/dokydoc-mark-256.png" alt="" width="32" height="32">DokyDoc</a>
+    <a class="btn btn--sm" href="#start">Start the free check</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <div class="container">
+      <div>
+        <h1 id="h1">Find the orders at risk in your ERP.</h1>
+        <p class="lead">Export three reports from Tally, Busy, SAP or Dynamics and get back one page: your top five risks, each with its rupee value.</p>
+        <div class="actions">
+          <a class="btn" href="#start">Start the free check</a>
+          <a class="btn btn--line" href="#sample">See the sample report</a>
+        </div>
+        <p class="terms">Free, once per company.</p>
+      </div>
+      <figure class="scan">
+        <canvas id="scan" aria-label="A sample company's open order lines drawn as points; the height of each is its rupee value, and the five risks are lit" role="img"></canvas>
+        <figcaption>Sample: a made-up company and made-up figures, to show the format.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="sample" aria-labelledby="s-page">
+    <div class="container">
+      <div class="head">
+        <h2 id="s-page">One page back</h2>
+        <p class="lead">Your top five risks, each with its rupee value, and a count of the rest.</p>
+      </div>
+      <article class="sheet ticks" aria-label="Sample health check report">
+        <header>
+          <h3>Health check</h3>
+          <p>Sample Engineering Works<br>As on 18 Dec 2026</p>
+        </header>
+        <ol class="risks">
+          <li><span>Order 2231 is due on 22 Dec, but 340 bearing housings are short and their purchase order is 6 days late.</span><span class="num">₹4,82,000</span></li>
+          <li><span>Purchase order 1184 is 12 days late, and three sales orders are waiting on it.</span><span class="num">₹3,05,000</span></li>
+          <li><span>Order 2207 is 9 days past its due date, with 120 pieces still pending.</span><span class="num">₹2,16,000</span></li>
+          <li><span>Open orders need 1,800 kg of 2 mm MS sheet. 700 kg is in stock and none is on order.</span><span class="num">₹1,64,000</span></li>
+          <li><span>Order 2219 is 4 days past its due date. Its 60 pieces are pending and in stock.</span><span class="num">₹96,000</span></li>
+        </ol>
+        <footer>17 more risks found, worth <span class="num">₹9,40,000</span> in all.</footer>
+      </article>
+      <p class="note">Sample: a made-up company and made-up figures, to show the format.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="s-reports">
+    <div class="container">
+      <div class="head">
+        <h2 id="s-reports">The three reports</h2>
+        <p class="lead">Pick your system, then export these three as they stand today.</p>
+      </div>
+      <div class="systems" role="tablist" aria-label="Your system"><button type="button" role="tab" id="tab-tally" aria-controls="sys-tally" aria-selected="true">TallyPrime</button><button type="button" role="tab" id="tab-busy" aria-controls="sys-busy" aria-selected="false" tabindex="-1">Busy</button><button type="button" role="tab" id="tab-sapb1" aria-controls="sys-sapb1" aria-selected="false" tabindex="-1">SAP Business One</button><button type="button" role="tab" id="tab-sapecc" aria-controls="sys-sapecc" aria-selected="false" tabindex="-1">SAP ECC</button><button type="button" role="tab" id="tab-bc" aria-controls="sys-bc" aria-selected="false" tabindex="-1">Dynamics 365 Business Central</button></div>
+      <div class="sys-panel" id="sys-tally" role="tabpanel" aria-labelledby="tab-tally"><ul class="rows"><li><h3>Sales Order Outstandings</h3><div><p class="path"><span>Display More Reports</span><i>›</i><span>Statements of Inventory</span></p><p>What you still owe customers, and by when.</p></div></li><li><h3>Purchase Order Outstandings</h3><div><p class="path"><span>Display More Reports</span><i>›</i><span>Statements of Inventory</span></p><p>What suppliers still owe you, and by when.</p></div></li><li><h3>Stock Summary</h3><div><p class="path"><span>Gateway of Tally</span><i>›</i><span>godown-wise (F12)</span></p><p>What is on your shelves today.</p></div></li></ul><p class="export">To export: open the report, press <kbd>Ctrl</kbd>+<kbd>E</kbd>, choose Current, and save it as Excel or CSV.</p></div>
+      <div class="sys-panel" id="sys-busy" role="tabpanel" aria-labelledby="tab-busy"><ul class="rows"><li><h3>Pending Sales Orders</h3><div><p class="path"><span>Order Reports</span></p><p>What you still owe customers, and by when.</p></div></li><li><h3>Pending Purchase Orders</h3><div><p class="path"><span>Order Reports</span></p><p>What suppliers still owe you, and by when.</p></div></li><li><h3>Stock Status</h3><div><p class="path"><span>Display</span><i>›</i><span>Inventory Books</span></p><p>What is on your shelves today.</p></div></li></ul><p class="export">To export: open the report, use its Export button, and save it as Excel or CSV.</p></div>
+      <div class="sys-panel" id="sys-sapb1" role="tabpanel" aria-labelledby="tab-sapb1"><ul class="rows"><li><h3>Open sales order lines</h3><div><p class="path"><span>Tools</span><i>›</i><span>Queries</span></p><p>What you still owe customers, and by when.</p></div></li><li><h3>Open purchase order lines</h3><div><p class="path"><span>Tools</span><i>›</i><span>Queries</span></p><p>What suppliers still owe you, and by when.</p></div></li><li><h3>Inventory Status</h3><div><p class="path"><span>Tools</span><i>›</i><span>Queries</span></p><p>What is on your shelves today.</p></div></li></ul><p class="export">To export: paste the query we give you into the Query Manager, run it, and save it as CSV.</p></div>
+      <div class="sys-panel" id="sys-sapecc" role="tabpanel" aria-labelledby="tab-sapecc"><ul class="rows"><li><h3>Sales order items</h3><div><p class="path"><span>SE16N</span></p><p>What you still owe customers, and by when.</p></div></li><li><h3>Purchase order items</h3><div><p class="path"><span>ME2N</span></p><p>What suppliers still owe you, and by when.</p></div></li><li><h3>Stock on posting date</h3><div><p class="path"><span>MB5B</span></p><p>What is on your shelves today.</p></div></li></ul><p class="export">To export: run each in SAP GUI and save it with List › Export › Local File.</p></div>
+      <div class="sys-panel" id="sys-bc" role="tabpanel" aria-labelledby="tab-bc"><ul class="rows"><li><h3>Sales Lines</h3><div><p class="path"><span>Sales orders</span><i>›</i><span>item lines</span></p><p>What you still owe customers, and by when.</p></div></li><li><h3>Purchase Lines</h3><div><p class="path"><span>Purchase orders</span><i>›</i><span>item lines</span></p><p>What suppliers still owe you, and by when.</p></div></li><li><h3>Item ledger entries</h3><div><p class="path"><span>summed to today</span></p><p>What is on your shelves today.</p></div></li></ul><p class="export">To export: use Open in Excel on each list, and save it as CSV.</p></div>
+      <p class="verify">Each export guide follows that system’s own reports. None has yet been run on a customer’s own file.</p>
+    </div>
+  </section>
+
+  <section class="section band" id="start" aria-labelledby="s-start">
+    <div class="container">
+      <div>
+        <h2 id="s-start">Start the free check</h2>
+        <ul class="facts">
+          <li>Free, once per company. After you sign up, you upload the three reports.</li>
+          <li><strong>Your files</strong></li>
+          <li class="placeholder ticks">HQ’s approved text goes here: who can see your files, where they are kept, and when they are deleted.</li>
+        </ul>
+      </div>
+      <form class="signup" data-endpoint="" novalidate>
+        <label class="field">Company name<input name="company" autocomplete="organization" required></label>
+        <label class="field">Your name<input name="name" autocomplete="name" required></label>
+        <label class="field">Work email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+        <label class="field">Mobile number<input name="mobile" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <div class="send"><button class="btn" type="submit">Start the free check</button><p class="signup__help" aria-live="polite"></p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p class="statement">DokyDoc is made by Deyora Intelligence.</p>
+  </div>
+</footer>
+
+<script>
+// Pick your system: one panel at a time once scripting runs; arrow keys move between the tabs.
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.systems [role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t;
+      b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b); });
+    b.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  pick(tabs[0]);
+})();
+document.querySelector('.signup').addEventListener('submit', function (e) {
+  e.preventDefault();
+  this.querySelector('.signup__help').textContent = 'Design test: nothing was sent.';
+});
+
+// The scan: a sample company's open order lines as columns of points. Height is rupees; the sweep lights what it passes; the five risks are lime.
+(function () {
+  var cv = document.getElementById('scan'), cx = cv.getContext('2d');
+  var css = getComputedStyle(document.documentElement);
+  var tok = function (n) { return css.getPropertyValue(n).trim(); };
+  var parse = function (s) { var m = s.match(/oklch\(([\d.]+)%\s+([\d.]+)\s+([\d.]+)\)/); return [+m[1], +m[2], +m[3]]; };
+  var lo = parse(tok('--point-lo')), hi = parse(tok('--point-hi'));
+  var shade = function (t) { t = Math.max(0, Math.min(1, t)); return 'oklch(' + (lo[0] + (hi[0] - lo[0]) * t).toFixed(1) + '% ' + (lo[1] + (hi[1] - lo[1]) * t).toFixed(3) + ' ' + (lo[2] + (hi[2] - lo[2]) * t).toFixed(0) + ')'; };
+  var lime = tok('--color-found'), ink2 = tok('--color-ink-2'), muted = tok('--color-muted'), rule = tok('--color-rule-2');
+  var face = tok('--font-body');
+
+  // seeded so every load draws the same sample company
+  var s = 7; var rnd = function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+  var lines = [];
+  for (var c = 0; c < 22; c++) for (var k = 0; k < 7; k++) {
+    var v = Math.pow(rnd(), 2.6) * 0.55 + 0.04;
+    lines.push({ x: rnd() * 2 - 1, z: (c / 21) * 2 - 1 + (rnd() - 0.5) * 0.05, h: v, risk: 0 });
+  }
+  var risks = [[0.18, -0.35, 0.95, 'Order 2231', '₹4,82,000'], [-0.42, 0.28, 0.72, 'Purchase order 1184', '₹3,05,000'], [0.55, 0.62, 0.56], [-0.7, -0.6, 0.44], [0.8, 0.05, 0.34]];
+  risks.forEach(function (r, i) { lines.push({ x: r[0], z: r[1], h: r[2], risk: i + 1, label: r[3], value: r[4] }); });
+
+  var pts = [];
+  lines.forEach(function (l) {
+    var n = Math.max(2, Math.round(l.h * 26));
+    for (var j = 0; j < n; j++) pts.push({ x: l.x + (rnd() - 0.5) * 0.02, y: (j / (n - 1)) * l.h, z: l.z + (rnd() - 0.5) * 0.02, line: l });
+  });
+  for (var g = 0; g < 520; g++) pts.push({ x: rnd() * 2.2 - 1.1, y: 0, z: rnd() * 2.2 - 1.1, ground: true });
+
+  var W, H, dpr, tilt = 0, tiltTo = 0;
+  function size() { dpr = Math.min(2, window.devicePixelRatio || 1); var r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; }
+  size(); new ResizeObserver(function () { size(); if (still) draw(0.9, 0.0); }).observe(cv);
+  cv.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); tiltTo = ((e.clientY - r.top) / r.height - 0.5) * 0.12; });
+
+  function draw(ang, sweep) {
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
+    tilt += (tiltTo - tilt) * 0.06;
+    var ca = Math.cos(ang), sa = Math.sin(ang), pitch = 0.62 + tilt, cp = Math.cos(pitch), sp = Math.sin(pitch);
+    var f = Math.min(W, H) * 1.3, d = 3.1, list = [];
+    pts.forEach(function (p) {
+      var x = p.x * ca - p.z * sa, z = p.x * sa + p.z * ca, y = p.y * 1.4 - 0.25;
+      var y2 = y * cp - z * sp, z2 = y * sp + z * cp + d;
+      list.push({ p: p, sx: W / 2 + (x * f) / z2, sy: H * 0.6 - (y2 * f) / z2, z: z2 });
+    });
+    list.sort(function (a, b) { return b.z - a.z; });
+    var callouts = [];
+    list.forEach(function (q) {
+      var p = q.p, near = Math.abs(p.x - sweep) < 0.07, r = (p.ground ? 0.9 : 1.6) * (3.4 / q.z) * 1.1;
+      var fade = Math.max(0, Math.min(1, (4.4 - q.z) / 1.6));
+      cx.globalAlpha = (p.ground ? 0.45 : 0.9) * fade;
+      if (p.line && p.line.risk) { cx.fillStyle = lime; r *= 1.35; cx.globalAlpha = 1; if (p.y === p.line.h && p.line.label) callouts.push({ q: q, l: p.line }); }
+      else cx.fillStyle = shade((p.ground ? 0.05 : p.y / 0.6) * 0.75 + (near ? 0.6 : 0));
+      cx.beginPath(); cx.arc(q.sx, q.sy, r, 0, 6.2832); cx.fill();
+    });
+    cx.globalAlpha = 1;
+    callouts.forEach(function (c, i) {
+      var x = c.q.sx, y = c.q.sy, lx = Math.max(130, Math.min(W - 130, x + (i ? -1 : 1) * 46)), ly = Math.max(40, y - 34);
+      cx.strokeStyle = rule; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(lx, ly); cx.stroke();
+      cx.fillStyle = lime; cx.beginPath(); cx.arc(x, y, 3, 0, 6.2832); cx.fill();
+      cx.textAlign = i ? 'right' : 'left'; cx.textBaseline = 'alphabetic';
+      cx.font = '300 12px ' + face; cx.fillStyle = muted; cx.fillText(c.l.label, lx + (i ? -6 : 6), ly - 14);
+      cx.font = '400 15px ' + face; cx.fillStyle = ink2; cx.fillText(c.l.value, lx + (i ? -6 : 6), ly + 3);
+    });
+  }
+
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) { draw(0.9, 0.0); return; }
+  var on = true, t0 = performance.now();
+  new IntersectionObserver(function (e) { on = e[0].isIntersecting; if (on) requestAnimationFrame(loop); }).observe(cv);
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function loop(now) {
+    if (!on) return;
+    var t = (now - t0) / 1000, ph = (t % 7) / 7;
+    draw(0.9 + (t / 120) * 6.2832, -1.3 + ease(ph) * 2.6);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
