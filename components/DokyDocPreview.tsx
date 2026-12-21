@@ -1,10 +1,9 @@
 import { HOME } from "@/lib/home";
-import { STORY } from "@/lib/story";
 
 /**
  * a153: a small preview of dokydoc.com's first screen for the home page's product card: the rounded dark panel in
  * Deyora blue (a156), four records joined by lines with one pair in red, and its headline. Drawn inline (no
- * screenshot, no image file), so it stays in step with the words in lib/story.ts. Decorative detail only: the
+ * screenshot, no image file), so its headline stays in step with HOME.product.shows. Decorative detail only: the
  * records carry no figures.
  */
 
@@ -54,10 +53,10 @@ export default function DokyDocPreview() {
           );
         })}
         <text x="300" y="150" textAnchor="middle" fill="#ffffff" fontSize="26" fontWeight="700" letterSpacing="-0.8" fontFamily="var(--font-sans)">
-          {STORY.headline.replace(/\.$/, "")}
+          {HOME.product.shows[0]}
         </text>
         <text x="300" y="188" textAnchor="middle" fill={`rgb(${TINT})`} fontSize="26" fontWeight="700" letterSpacing="-0.8" fontFamily="var(--font-sans)">
-          {STORY.accent}
+          {HOME.product.shows[1]}
         </text>
         <rect x="222" y="222" width="76" height="26" rx="13" fill={`rgb(${BLUE})`} />
         <rect x="306" y="222" width="76" height="26" rx="13" fill="none" stroke="rgb(255 255 255 / 0.25)" />

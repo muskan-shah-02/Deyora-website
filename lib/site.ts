@@ -64,7 +64,11 @@ export const DOKYDOC = {
   subprocessors: `${DOKYDOC_ORIGIN}/subprocessors`,
   // dokydoc.com's own public pages (t155), linked from the footer once its home page is live.
   questions: `${DOKYDOC_ORIGIN}/trust#questions`,
-  orderToCash: `${DOKYDOC_ORIGIN}/order-to-cash`,
+  orderToCash: `${DOKYDOC_ORIGIN}/modules/order-book`,
+  healthCheck: `${DOKYDOC_ORIGIN}/health-check`,
+  softwareTeams: `${DOKYDOC_ORIGIN}/software-teams`,
+  howItWorks: `${DOKYDOC_ORIGIN}/how-it-works`,
+  llms: `${DOKYDOC_ORIGIN}/llms.txt`,
 };
 
 /**
@@ -156,12 +160,17 @@ export const deyora = {
   promise: "It prepares. You decide.",
 };
 
+/**
+ * DokyDoc's vision, mission and picture on /about. The founder, 21 Dec 2026: since the relaunch DokyDoc is for Indian
+ * manufacturers, so these replace the software wording approved on 1 Oct 2026 (deyora-hq team/DECISIONS.md). New
+ * words: the founder approves them before "push" (Website wrap-up, decision row).
+ */
 export const dokydocStatement = {
-  vision: "Nobody should pay for software they cannot check.",
+  vision: "No manufacturer should hear about a late order from the buyer first.",
   mission:
-    "Show everyone who pays for software what was actually built against what was agreed, in plain language, before they sign off.",
+    "Read the reports a manufacturer's ERP already exports, and show the owner which orders, payments and supplies are at risk, with the money, the date and who owns each one.",
   analogy:
-    "Before you take possession of a new flat, you walk through it with a snag list. DokyDoc is that walk-through for software.",
+    "A good dispatch manager walks the bay each morning and asks which order will not ship complete. DokyDoc asks that of every open order, from the reports your ERP already makes.",
 };
 
 /** Kept for older imports. */

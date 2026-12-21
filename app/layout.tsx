@@ -16,7 +16,7 @@ import { SITE_URL, company, people } from "@/lib/site";
  */
 
 const description =
-  "Intelligence for the people who run companies. DokyDoc, live today, checks the software you paid for against what was agreed. It prepares. You decide.";
+  "Intelligence for the people who run companies. DokyDoc shows Indian manufacturers which orders, payments and supplies are at risk, from their ERP reports.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

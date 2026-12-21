@@ -28,7 +28,10 @@ export const HOME = {
   product: {
     eyebrow: "Our first product",
     title: "DokyDoc",
-    line: "DokyDoc checks your orders, invoices, payments and stock against each other, and your code against its documents. It shows you only what doesn't match, with the record behind each one. You decide what to do.",
+    // The founder, 21 Dec 2026: say DokyDoc the way dokydoc.com does since the relaunch (its ONE_SENTENCE).
+    line: "DokyDoc is software for Indian manufacturers. It reads the reports your ERP already exports, from TallyPrime, Busy, SAP Business One, SAP ECC, Dynamics 365 Business Central or Excel, and shows which orders, payments and supplies are at risk, with the money, the date and who owns each one.",
+    /** The preview's headline: dokydoc.com's hero title, in two lines. */
+    shows: ["Know before", "your buyer calls."],
     visit: "Visit dokydoc.com",
     preview: "A preview of DokyDoc's home page at dokydoc.com",
   },
@@ -42,7 +45,7 @@ export const HOME = {
       },
       {
         t: "Every finding shows its record.",
-        d: "Each thing DokyDoc raises opens to the order, invoice, document or code it came from.",
+        d: "Each risk DokyDoc lists opens to the order, payment or supply it came from, in the report your ERP exported.",
       },
       {
         t: "Measured, not promised.",

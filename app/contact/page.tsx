@@ -47,7 +47,7 @@ export default function Contact() {
             <div className="rounded-2xl border border-paper-line bg-paper-card p-5 text-[14.5px] leading-relaxed text-text-soft">
               <p className="font-medium text-text">Please do not send confidential documents here.</p>
               <p className="mt-1">
-                If it would help to look at your documents or code, we sign a mutual NDA first, and you upload them to a
+                If it would help to look at your ERP reports, we sign a mutual NDA first, and you upload them to a
                 trial account of your own.
               </p>
             </div>

@@ -47,7 +47,7 @@ export const TOPICS: Topic[] = [
     ask: "Which would you like to see?",
     needs: [
       whenDemoUp("Orders, invoices and stock, on our demo company", "Orders, invoices and stock"),
-      "DokyDoc on documents and code",
+      "Requirements checked against our code",
       "Both",
       // Prepared, not live (a149): shown only once lib/offers.json says "freeLook": true (t220).
       ...(offers.freeLook === true ? [FREE_LOOK.need] : []),
@@ -55,20 +55,12 @@ export const TOPICS: Topic[] = [
     next: { label: "See DokyDoc while you wait", href: DOKYDOC.home, dokydoc: true },
   },
   {
-    value: "dokydoc",
-    label: "I pay for software",
-    persona: "buyer",
-    ask: "Where are you with it?",
-    needs: ["About to sign off a delivery", "Something feels off", "Starting a new project", "Just exploring"],
-    next: { label: "Start on DokyDoc while you wait", href: DOKYDOC.home, dokydoc: true },
-  },
-  {
-    value: "builder",
-    label: "I build software",
-    persona: "builder",
-    ask: "What would help most?",
-    needs: ["Evidence for a client", "Find gaps before the client does", "Documents that match the code", "Just exploring"],
-    next: { label: "Start on DokyDoc while you wait", href: DOKYDOC.home, dokydoc: true },
+    // dokydoc.com's free health check links here with ?topic=health-check; the founder runs it by hand (d 19 Dec).
+    value: "health-check",
+    label: "I'd like the free health check",
+    ask: "Which ERP do your reports come from?",
+    needs: ["TallyPrime", "Busy", "SAP Business One", "SAP ECC", "Dynamics 365 Business Central", "Excel or something else"],
+    next: { label: "How the health check works", href: DOKYDOC.healthCheck, dokydoc: true },
   },
   {
     value: "manufacturing",
@@ -84,7 +76,16 @@ export const TOPICS: Topic[] = [
     persona: "owner",
     ask: "Where do things slip most?",
     needs: ["Orders and delivery dates", "Suppliers", "Invoicing and payments", "Numbers that do not agree", "Chasing updates"],
-    next: { label: "See how it works", href: "/#how" },
+    next: { label: "See how it works", href: DOKYDOC.howItWorks, dokydoc: true },
+  },
+  {
+    // DokyDoc's first job, still live at dokydoc.com/software-teams; one chip now, after the manufacturers.
+    value: "builder",
+    label: "I run a software team",
+    persona: "builder",
+    ask: "What would help most?",
+    needs: ["Evidence for a client", "Find gaps before the client does", "Documents that match the code", "Just exploring"],
+    next: { label: "See DokyDoc for software teams", href: DOKYDOC.softwareTeams, dokydoc: true },
   },
   {
     value: "investor",
@@ -117,10 +118,10 @@ export const TOPICS: Topic[] = [
   },
 ];
 
-const TOPIC_ALIASES: Record<string, string> = { partnership: "other", investors: "investor", security: "trust", "book-a-demo": "demo" };
+const TOPIC_ALIASES: Record<string, string> = { partnership: "other", investors: "investor", security: "trust", "book-a-demo": "demo", dokydoc: "builder", "health": "health-check" };
 const PERSONA_TOPIC: Record<PersonaId, string> = {
   owner: "owner",
-  buyer: "dokydoc",
+  buyer: "builder",
   builder: "builder",
   maker: "manufacturing",
   investor: "investor",

@@ -99,9 +99,9 @@ export default function About() {
               should cut costs and remove busywork, not add another screen to check.
             </p>
             <p>
-              We started with software delivery, because it is where the gap between what was promised and what was
-              delivered is easiest to see, and DokyDoc checks it today. DokyDoc now brings the same kind of check to
-              orders, suppliers and money, starting with manufacturing.
+              We started with software delivery, where the gap between what was promised and what was delivered is
+              easiest to see. Today DokyDoc does that job for Indian manufacturers: it reads the reports their ERP
+              already exports and shows which orders, payments and supplies are at risk, before the buyer calls.
             </p>
             <p>
               Whatever we build follows one rule: it prepares, and a person decides. Intelligence should make the people
