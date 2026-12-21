@@ -37,13 +37,11 @@ export default function Nav() {
 
   const isActive = (href: string) => !href.includes("#") && (pathname === href || pathname.startsWith(href + "/"));
 
+  // Design B: a white slab with a hairline under it, as dokydoc.com's header.
   return (
-    <header className="sticky top-3 z-50 px-3 sm:px-5">
-      <nav
-        aria-label="Main"
-        className="on-dark mx-auto flex h-14 max-w-page items-center justify-between gap-4 rounded-full border border-white/10 bg-ink-950/85 pl-4 pr-2 shadow-lift backdrop-blur-md"
-      >
-        <Link href="/" className="flex items-center gap-2.5 text-white" aria-label="Deyora Intelligence, home">
+    <header className="sticky top-0 z-50 border-b border-paper-line bg-paper-card">
+      <nav aria-label="Main" className="container-page flex h-16 items-center justify-between gap-4 lg:h-[72px]">
+        <Link href="/" className="flex items-center gap-2.5 text-text" aria-label="Deyora Intelligence, home">
           <DeyoraMark size={30} />
           <span className="text-[18px] font-semibold leading-none tracking-[-0.02em]">Deyora</span>
         </Link>
@@ -54,8 +52,8 @@ export default function Nav() {
               <Link
                 href={l.href}
                 aria-current={isActive(l.href) ? "page" : undefined}
-                className={`rounded-full px-3.5 py-2 text-[14.5px] transition-colors ${
-                  isActive(l.href) ? "bg-white/10 text-white" : "text-ink-300 hover:text-white"
+                className={`rounded-full px-3.5 py-2 text-[15px] transition-colors ${
+                  isActive(l.href) ? "text-accent" : "text-text-soft hover:text-text"
                 }`}
               >
                 {l.label}
@@ -64,23 +62,23 @@ export default function Nav() {
           ))}
         </ul>
 
-        <div className="hidden items-center gap-1.5 md:flex">
-          <Link href={CTA.demo.href} className="rounded-full px-3.5 py-2 text-[14.5px] text-ink-200 hover:text-white">
+        <div className="hidden items-center gap-2 md:flex">
+          <Link href={CTA.demo.href} className="btn btn-ghost !min-h-10 !py-2">
             {CTA.demo.label}
           </Link>
-          <DokyDocLink href={CTA.start.href} className="btn-accent !py-2.5">
+          <DokyDocLink href={CTA.start.href} className="btn-accent !min-h-10 !py-2">
             {CTA.start.label}
           </DokyDocLink>
         </div>
 
         <div className="flex items-center gap-1.5 md:hidden">
-          <DokyDocLink href={CTA.start.href} className="btn-accent !px-4 !py-2 !text-[14px]">
+          <DokyDocLink href={CTA.start.href} className="btn-accent !min-h-10 !px-4 !py-2 !text-[14px]">
             {CTA.start.label}
           </DokyDocLink>
           <button
             ref={buttonRef}
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-text"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((o) => !o)}
@@ -97,21 +95,17 @@ export default function Nav() {
         </div>
       </nav>
 
-      <div
-        id="mobile-menu"
-        hidden={!open}
-        className="on-dark mx-auto mt-2 max-w-page rounded-3xl border border-white/10 bg-ink-950/95 shadow-lift backdrop-blur-md md:hidden"
-      >
-        <ul className="flex flex-col px-5 py-3">
+      <div id="mobile-menu" hidden={!open} className="border-t border-paper-line bg-paper-card md:hidden">
+        <ul className="container-page flex flex-col py-2">
           {links.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className="block py-3 text-[17px] text-ink-200 hover:text-white">
+              <Link href={l.href} className="block py-3 text-[17px] text-text-soft hover:text-text">
                 {l.label}
               </Link>
             </li>
           ))}
           <li>
-            <Link href={CTA.demo.href} className="block py-3 text-[17px] text-ink-200 hover:text-white">
+            <Link href={CTA.demo.href} className="block py-3 text-[17px] text-text-soft hover:text-text">
               {CTA.demo.label}
             </Link>
           </li>

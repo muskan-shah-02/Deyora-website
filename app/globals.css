@@ -50,15 +50,16 @@ body {
     @apply mx-auto w-full max-w-page px-5 sm:px-8;
   }
 
+  /* Design B: a label is the body face, a step smaller, in sentence case and untracked. */
   .eyebrow {
-    @apply font-mono text-[12px] font-medium uppercase tracking-label text-text-mute;
+    @apply text-[15px] font-medium text-text-mute;
   }
   .on-dark .eyebrow {
-    @apply text-ink-400;
+    @apply text-ink-300;
   }
 
   .h-display {
-    @apply font-sans font-bold tracking-[-0.04em] text-text;
+    @apply font-sans font-semibold tracking-[-0.035em] text-text;
     line-height: 1.02;
   }
   .on-dark .h-display {
@@ -66,7 +67,7 @@ body {
   }
 
   .h-section {
-    @apply font-sans text-[32px] font-bold leading-[1.08] tracking-[-0.03em] sm:text-[44px];
+    @apply font-sans text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[44px];
   }
 
   .lede {
@@ -77,24 +78,23 @@ body {
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-medium transition-colors duration-200;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-medium transition-colors duration-200;
   }
   .btn-primary {
     @apply btn bg-ink-900 text-white hover:bg-ink-700;
   }
   /* The main action, everywhere: filled in the accent. */
   .btn-accent {
-    @apply btn bg-accent font-semibold text-accent-ink hover:brightness-110;
-    box-shadow: 0 8px 28px -10px rgb(var(--accent) / 0.7);
+    @apply btn bg-accent font-semibold text-accent-ink hover:bg-[#05348A];
   }
   .on-dark .btn-primary {
     @apply bg-white text-ink-950 hover:bg-brand-100;
   }
   .btn-ghost {
-    @apply btn border border-paper-line bg-transparent text-text hover:border-text;
+    @apply btn border border-rule bg-transparent text-text hover:border-text;
   }
   .on-dark .btn-ghost {
-    @apply border-ink-700 text-white hover:border-ink-300;
+    @apply border-ink-500 text-white hover:border-ink-300;
   }
 
   .link-arrow {
@@ -105,7 +105,7 @@ body {
   }
 
   .card {
-    @apply rounded-2xl border border-paper-line bg-paper-card shadow-card;
+    @apply rounded-lg border border-paper-line bg-paper-card;
   }
 
   .illustration-tag {
@@ -214,21 +214,6 @@ body {
   }
   .dl-hidden {
     opacity: 0.85;
-  }
-}
-
-/* a153: the small dokydoc.com preview on the home page's product card: its red line breathes, gently. */
-.ddp-bad {
-  animation: ddp-breathe 4s ease-in-out infinite;
-}
-@keyframes ddp-breathe {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ddp-bad {
-    animation: none !important;
-    opacity: 1;
   }
 }
 

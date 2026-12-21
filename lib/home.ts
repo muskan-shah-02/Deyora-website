@@ -30,10 +30,8 @@ export const HOME = {
     title: "DokyDoc",
     // The founder, 21 Dec 2026: say DokyDoc the way dokydoc.com does since the relaunch (its ONE_SENTENCE).
     line: "DokyDoc is software for Indian manufacturers. It reads the reports your ERP already exports, from TallyPrime, Busy, SAP Business One, SAP ECC, Dynamics 365 Business Central or Excel, and shows which orders, payments and supplies are at risk, with the money, the date and who owns each one.",
-    /** The preview's headline: dokydoc.com's hero title, in two lines. */
-    shows: ["Know before", "your buyer calls."],
     visit: "Visit dokydoc.com",
-    preview: "A preview of DokyDoc's home page at dokydoc.com",
+    preview: "DokyDoc's home page at dokydoc.com: the headline Know before your buyer calls, and a sample order at risk in a drawn dispatch bay",
   },
   beliefs: {
     eyebrow: "What we believe",

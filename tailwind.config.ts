@@ -17,26 +17,28 @@ const config: Config = {
           200: "#D7DBE3",
           100: "#ECEEF2",
         },
+        // Design B (design.md, founder's pick of 19 Dec 2026): the product kit's colours, as on dokydoc.com.
         paper: {
-          DEFAULT: "#F6F5F1",
-          deep: "#EEECE6",
+          DEFAULT: "#F8F9FA",
+          deep: "#F1F3F5",
           card: "#FFFFFF",
-          line: "#E2DFD7",
+          line: "#E3E7EC",
         },
         text: {
-          DEFAULT: "#15171C",
-          soft: "#454A56",
-          mute: "#5E6371",
+          DEFAULT: "#161C26",
+          soft: "#2A313C",
+          mute: "#57606A",
         },
         brand: {
-          700: "#1F43D6",
-          600: "#2F5BFF",
-          500: "#5577FF",
-          300: "#A9BCFF",
-          100: "#E8EDFF",
-          50: "#F3F6FF",
+          700: "#063FA1",
+          600: "#063FA1",
+          500: "#3A63B8",
+          300: "#9BB2D9",
+          100: "#EAF0FA",
+          50: "#F4F7FC",
         },
-        live: { DEFAULT: "#0F7A55", bg: "#E1F3EA" },
+        rule: "#7D8794",
+        live: { DEFAULT: "#047857", bg: "#E1F3EA" },
         dev: { DEFAULT: "#8A5A00", bg: "#FBF0D9" },
         warn: { DEFAULT: "#A3361F", bg: "#FBE7E1" },
         // a156: the one brand colour, Deyora blue, and its light tint for dark ground (app/globals.css).
@@ -56,8 +58,9 @@ const config: Config = {
       maxWidth: { page: "1200px", prose: "68ch" },
       letterSpacing: { label: "0.12em" },
       boxShadow: {
-        card: "0 1px 2px rgba(16,19,26,0.04), 0 8px 24px -12px rgba(16,19,26,0.12)",
-        lift: "0 2px 4px rgba(16,19,26,0.05), 0 24px 48px -24px rgba(16,19,26,0.25)",
+        // Design B: no shadows; a hairline does the work.
+        card: "none",
+        lift: "none",
         glow: "0 0 0 1px rgba(255,255,255,0.06), 0 30px 80px -30px rgb(var(--accent) / 0.45)",
       },
       keyframes: {

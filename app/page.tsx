@@ -28,7 +28,7 @@ export default function Home() {
     <>
       {/* ── Vision, with the whale ─────────────────────────── */}
       <section aria-labelledby="hero-title" className="px-3 pt-4 sm:px-5">
-        <div className="on-dark relative mx-auto max-w-[1360px] overflow-hidden rounded-[28px] bg-ink-950 text-ink-200 sm:rounded-[36px]">
+        <div className="on-dark relative mx-auto max-w-[1360px] overflow-hidden rounded-lg bg-ink-950 text-ink-200">
           <div
             aria-hidden="true"
             className="absolute left-[30%] top-[-20%] h-[640px] w-[900px] -translate-x-1/2 rounded-full opacity-60 blur-3xl"
@@ -37,10 +37,7 @@ export default function Home() {
           <div aria-hidden="true" className="grain absolute inset-0 opacity-50" />
           <div className="relative z-10 mx-auto max-w-[880px] px-5 pt-6 text-center sm:px-10 sm:pt-16">
             <WhaleSceneCompact />
-            <p className="mt-2 inline-flex sm:mt-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[13px] text-ink-200">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent-soft" />
-              {HOME.pill}
-            </p>
+            <p className="mt-2 text-[15px] font-medium text-ink-300 sm:mt-0">{HOME.pill}</p>
             <h1 id="hero-title" className="h-display mt-6 text-[46px] sm:text-[68px] lg:text-[80px]">
               {BRAND_LINE}
             </h1>
@@ -53,10 +50,10 @@ export default function Home() {
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <a href="#product" className="btn-accent !px-6 !py-3.5 !text-[16px]">
-                {HOME.toProduct} <span aria-hidden="true">↓</span>
+                {HOME.toProduct}
               </a>
               <Link href={CTA.demo.href} className="btn btn-ghost !px-6 !py-3.5 !text-[16px]">
-                {CTA.demo.label} <span aria-hidden="true">→</span>
+                {CTA.demo.label}
               </Link>
             </div>
           </div>
@@ -85,7 +82,7 @@ export default function Home() {
 
       {/* ── Our first product ────────────────────────────────── */}
       <Section id="product" labelledBy="product-title">
-        <div className="on-dark relative overflow-hidden rounded-[28px] bg-ink-950 p-7 text-ink-200 shadow-lift sm:p-12" data-reveal>
+        <div className="on-dark relative overflow-hidden rounded-lg bg-ink-950 p-7 text-ink-200 sm:p-12" data-reveal>
           <div
             aria-hidden="true"
             className="absolute right-[-10%] top-[-30%] h-[520px] w-[720px] rounded-full opacity-50 blur-3xl"
@@ -103,7 +100,7 @@ export default function Home() {
                   {HOME.product.visit}
                 </DokyDocLink>
                 <Link href={CTA.demo.href} className="btn btn-ghost !px-6 !py-3.5 !text-[16px]">
-                  {CTA.demo.label} <span aria-hidden="true">→</span>
+                  {CTA.demo.label}
                 </Link>
               </div>
             </div>
@@ -120,17 +117,14 @@ export default function Home() {
             {HOME.beliefs.title}
           </h2>
         </div>
-        <ol className="mt-12 grid gap-6 md:grid-cols-3">
-          {HOME.beliefs.items.map((b, i) => (
+        <ul className="mt-12 grid gap-6 md:grid-cols-3">
+          {HOME.beliefs.items.map((b) => (
             <li key={b.t} data-reveal className="card flex flex-col p-7 sm:p-8">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink-950 font-mono text-[14px] text-white">
-                {i + 1}
-              </span>
-              <p className="mt-5 font-serif text-[24px] leading-snug">{b.t}</p>
+              <p className="font-serif text-[24px] leading-snug">{b.t}</p>
               <p className="mt-3 text-[16px] leading-relaxed text-text-soft">{b.d}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </Section>
 
       {/* ── The team ─────────────────────────────────────────── */}
@@ -160,7 +154,7 @@ export default function Home() {
           <div data-reveal className="self-end">
             <ul className="grid gap-4">
               {people.map((p) => (
-                <li key={p.name} className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                <li key={p.name} className="flex items-center gap-4 rounded-lg border border-white/10 bg-white/[0.03] p-5">
                   <PersonAvatar person={p} size={48} />
                   <span>
                     <span className="block text-[18px] text-white">{p.name}</span>
@@ -171,7 +165,7 @@ export default function Home() {
             </ul>
             <p className="mt-6">
               <Link href="/about" className="link-arrow text-white">
-                {HOME.team.more} <span aria-hidden="true">→</span>
+                {HOME.team.more}
               </Link>
             </p>
           </div>

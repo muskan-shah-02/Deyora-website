@@ -35,19 +35,19 @@ export default function About() {
           </h2>
         </div>
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          <article data-reveal className="on-dark flex flex-col rounded-2xl bg-ink-950 p-8 text-ink-200 shadow-lift sm:p-10">
+          <article data-reveal className="on-dark flex flex-col rounded-lg bg-ink-950 p-8 text-ink-200 sm:p-10">
             <p className="eyebrow">Deyora Intelligence</p>
             <dl className="mt-6 space-y-7">
               <div>
-                <dt className="font-mono text-[12px] uppercase tracking-label text-brand-300">Vision</dt>
+                <dt className="text-[15px] font-medium text-brand-300">Vision</dt>
                 <dd className="mt-2 font-serif text-[26px] leading-snug text-white">{deyora.vision}</dd>
               </div>
               <div>
-                <dt className="font-mono text-[12px] uppercase tracking-label text-brand-300">Mission</dt>
+                <dt className="text-[15px] font-medium text-brand-300">Mission</dt>
                 <dd className="mt-2 text-[17px] leading-relaxed text-ink-300">{deyora.mission}</dd>
               </div>
               <div>
-                <dt className="font-mono text-[12px] uppercase tracking-label text-brand-300">Promise</dt>
+                <dt className="text-[15px] font-medium text-brand-300">Promise</dt>
                 <dd className="mt-2 font-serif text-[22px] text-white">{deyora.promise}</dd>
               </div>
             </dl>
@@ -58,16 +58,16 @@ export default function About() {
             </p>
             <dl className="mt-6 space-y-7">
               <div>
-                <dt className="font-mono text-[12px] uppercase tracking-label text-brand-700">Vision</dt>
+                <dt className="text-[15px] font-medium text-text-mute">Vision</dt>
                 <dd className="mt-2 font-serif text-[26px] leading-snug">{dokydocStatement.vision}</dd>
               </div>
               <div>
-                <dt className="font-mono text-[12px] uppercase tracking-label text-brand-700">Mission</dt>
+                <dt className="text-[15px] font-medium text-text-mute">Mission</dt>
                 <dd className="mt-2 text-[17px] leading-relaxed text-text-soft">{dokydocStatement.mission}</dd>
               </div>
               <div>
-                <dt className="font-mono text-[12px] uppercase tracking-label text-brand-700">In one picture</dt>
-                <dd className="mt-2 font-serif text-[20px] italic leading-snug">{dokydocStatement.analogy}</dd>
+                <dt className="text-[15px] font-medium text-text-mute">In one picture</dt>
+                <dd className="mt-2 font-serif text-[20px] leading-snug">{dokydocStatement.analogy}</dd>
               </div>
             </dl>
           </article>
@@ -162,10 +162,9 @@ export default function About() {
             ["A person decides", "Our products observe, compare, recommend and prepare. They do not act in your systems on their own, and they never sign on your behalf."],
             ["Cost in plain sight", "You see the price before anything runs. We use cheap methods first and AI where it is needed, which keeps the bill down."],
             ["Say what is not built", "We do not sell what does not exist. Our product pages say what is live and what is not, and we keep that honest with automated checks."],
-          ].map(([t, d], i) => (
+          ].map(([t, d]) => (
             <li key={t} data-reveal className="card p-8">
-              <span className="font-mono text-[12px] text-brand-700">0{i + 1}</span>
-              <p className="mt-4 font-serif text-[24px] leading-snug">{t}</p>
+              <p className="font-serif text-[24px] leading-snug">{t}</p>
               <p className="mt-3 text-[15.5px] leading-relaxed text-text-soft">{d}</p>
             </li>
           ))}
