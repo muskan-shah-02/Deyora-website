@@ -162,8 +162,8 @@ export const deyora = {
 
 /**
  * DokyDoc's vision, mission and picture on /about. The founder, 21 Dec 2026: since the relaunch DokyDoc is for Indian
- * manufacturers, so these replace the software wording approved on 1 Oct 2026 (deyora-hq team/DECISIONS.md). New
- * words: the founder approves them before "push" (Website wrap-up, decision row).
+ * manufacturers, so these replace the software wording approved on 1 Oct 2026. Approved by the founder on 21 Dec 2026
+ * (deyora-hq team/DECISIONS.md).
  */
 export const dokydocStatement = {
   vision: "No manufacturer should hear about a late order from the buyer first.",
