@@ -192,6 +192,12 @@ body {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-6px) rotate(-1.2deg); }
 }
+/* The 3D whale's canvas (components/WhaleCanvas.tsx) runs to the card's edges and reaches up behind the actions; its
+   top fades into the hero, so the water rises out of the dark with no edge. */
+.whale-canvas {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48%);
+  mask-image: linear-gradient(to bottom, transparent, #000 48%);
+}
 @media (prefers-reduced-motion: reduce) {
   .dl-ring,
   .dl-hidden,

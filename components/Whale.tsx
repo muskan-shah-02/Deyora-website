@@ -1,11 +1,13 @@
 import { HOME } from "@/lib/home";
+import WhaleCanvas from "@/components/WhaleCanvas";
 
 /**
  * Deyora's whale, drawn for this site (no stock art). The founder, 23 Oct 2026, asked for a more professional mark than
  * a153's dolphin: a humpback whale in fine line art, outlined in the light blue on a dark body, with its long jaw, the
  * grooves under its throat running back to the belly, its long scalloped fin and the knobs on its head. Its sonar pulses ripple out through dark water, and as each pulse passes, a hidden shape lights up for a
  * moment: a document, a box, a coin and a calendar. It means what Deyora is building: helping the people who run
- * companies see what is hidden. Inline SVG and CSS only (app/globals.css, "the whale"): no script, font or library.
+ * companies see what is hidden. Inline SVG and CSS (app/globals.css, "the whale"); on a wide screen whose user allows
+ * motion, WhaleCanvas draws the same scene in 3D over it (components/whale-3d.ts).
  * With reduced motion it is a still frame, the pulses drawn and every shape lit; on phones a smaller drawing with two
  * shapes and no blur.
  */
@@ -157,23 +159,27 @@ function Scene({
   );
 }
 
-/** From sm up: the full drawing, under the headline and the actions. */
+/** From sm up: the full drawing, under the headline and the actions; from lg up, where motion is allowed, the live
+ *  3D whale (WhaleCanvas) takes its place once it has drawn. */
 export function WhaleScene() {
   return (
-    <Scene
-      id="dl-full"
-      viewBox="0 80 1200 290"
-      place="translate(30 110) scale(1.35) rotate(-4 160 96)"
-      origin={[487, 236]}
-      reach={860}
-      hidden={[
-        { shape: "document", x: 590, y: 170 },
-        { shape: "box", x: 770, y: 270 },
-        { shape: "coin", x: 950, y: 150 },
-        { shape: "calendar", x: 1100, y: 280 },
-      ]}
-      className="mx-auto hidden h-auto w-full max-w-[1160px] sm:block"
-    />
+    <div className="group relative hidden sm:block">
+      <Scene
+        id="dl-full"
+        viewBox="0 80 1200 290"
+        place="translate(30 110) scale(1.35) rotate(-4 160 96)"
+        origin={[487, 236]}
+        reach={860}
+        hidden={[
+          { shape: "document", x: 590, y: 170 },
+          { shape: "box", x: 770, y: 270 },
+          { shape: "coin", x: 950, y: 150 },
+          { shape: "calendar", x: 1100, y: 280 },
+        ]}
+        className="mx-auto block h-auto w-full max-w-[1160px] transition-opacity duration-700 group-data-[live]:opacity-0"
+        />
+      <WhaleCanvas />
+    </div>
   );
 }
 
