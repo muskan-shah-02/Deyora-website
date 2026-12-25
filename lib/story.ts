@@ -147,7 +147,7 @@ export const STORY = {
   ],
   data: {
     t: "Where your data is kept",
-    d: "On DokyDoc's server in Helsinki, Finland, run by Hetzner. The files DokyDoc stores are kept in Frankfurt, Germany, in Google Cloud Storage; files uploaded before 7 December 2026 can stay on the server until they are deleted. When DokyDoc analyses your data, it is processed by the AI providers named on our Sub-processor and Connector List, with the other companies that process data for us. Deyora does not train models across customers.",
+    d: "On DokyDoc's server in Helsinki, Finland, run by Hetzner. The files DokyDoc stores are kept in Frankfurt, Germany. Older files can stay on the server until they are deleted. When DokyDoc analyses your data, it is processed by the AI providers named on our Sub-processor and Connector List, with the other companies that process data for us. Deyora does not train models across customers.",
   },
 };
 
