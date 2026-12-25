@@ -258,7 +258,10 @@ function ConversationInner({ initialTopic }: { initialTopic?: string }) {
       email: email.trim(),
       name,
       company: org,
-      message: note.trim(),
+      // The email's subject, so an enquiry stands out in the mailbox (Netlify reads a field with this name).
+      subject: `Website enquiry: ${topic?.label || "Something else"}${name || org ? `, from ${[name, org].filter(Boolean).join(", ")}` : ""}`,
+      // Never empty: Netlify's spam filter works on what is written, and holds back what it doubts without an email.
+      message: note.trim() || `${topic?.label || "Something else"}. ${topic?.ask || ""} ${need || ""}.`,
       persona: visitor.persona?.id || "",
       journey: j ? j.pages.join(" → ") : "",
       referrer: j?.referrer || "",
@@ -290,8 +293,12 @@ function ConversationInner({ initialTopic }: { initialTopic?: string }) {
         <ChatHeader />
         <div ref={done} tabIndex={-1} role="status" className="space-y-4 p-5 outline-none sm:p-7">
           <Bot>
-            Thank you{sentName ? `, ${sentName}` : ""}. Your note is with me now. I reply within one business day (Monday to
-            Friday, India time).
+            Thank you{sentName ? `, ${sentName}` : ""}. Your note has been sent. I reply within one business day (Monday to
+            Friday, India time). If you hear nothing by then, please write to me at{" "}
+            <a className="underline underline-offset-4" href={`mailto:${company.email}`}>
+              {company.email}
+            </a>
+            .
           </Bot>
           {next ? (
             <p className="pl-12">
