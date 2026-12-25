@@ -4,7 +4,6 @@ import { MANIFESTO, MANIFESTO_SHOWN } from "@/lib/manifesto";
 import { pageMeta } from "@/lib/meta";
 import { Eyebrow, Section } from "@/components/ui";
 import { FounderAvatar } from "@/components/Founder";
-import { WhaleScene } from "@/components/Whale";
 
 /**
  * a155: the manifesto, in the founder's voice (lib/manifesto.ts). A draft until the founder edits and signs it:
@@ -30,9 +29,7 @@ export default function Manifesto() {
               {MANIFESTO.title}
             </h1>
           </div>
-          <div className="pointer-events-none relative px-2 pb-8 sm:px-6">
-            <WhaleScene />
-          </div>
+          <img src="/journey/3.webp" alt="" className="relative block h-auto w-full" />
         </div>
       </section>
       <Section>

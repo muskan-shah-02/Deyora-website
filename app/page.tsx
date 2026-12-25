@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { company, DOKYDOC, people } from "@/lib/site";
+import { company, deyora, DOKYDOC, people } from "@/lib/site";
 import { CTA } from "@/lib/story";
-import { BRAND_LINE, HERO_LINES, HOME } from "@/lib/home";
+import { BRAND_LINE, HERO_LINES, HOME, STORY } from "@/lib/home";
 import { MANIFESTO, MANIFESTO_SHOWN } from "@/lib/manifesto";
 import { pageMeta } from "@/lib/meta";
 import { Eyebrow, Section } from "@/components/ui";
-import { WhaleScene, WhaleSceneCompact } from "@/components/Whale";
+import Beat from "@/components/Beat";
+import Journey from "@/components/Journey";
 import DokyDocPreview from "@/components/DokyDocPreview";
 import DokyDocLink from "@/components/DokyDocLink";
 import Conversation from "@/components/Conversation";
@@ -13,8 +14,8 @@ import { FounderAvatar, FounderLinks } from "@/components/Founder";
 import { PersonAvatar } from "@/components/People";
 
 /**
- * a153: the company's home page. Deyora's vision first, with the whale; then our first product, DokyDoc, as one
- * card that sends people to dokydoc.com; then what we believe, the team and how to reach us. The product's detail
+ * a153: the company's home page. Deyora's own story first, in seven moments with the whale (components/Journey.tsx);
+ * then our first product, DokyDoc, as one card that sends people to dokydoc.com; then what we believe, the team and how to reach us. The product's detail
  * (manufacturing included) is at dokydoc.com, and /dokydoc here until dokydoc.com's home page is live.
  */
 export const metadata = pageMeta({
@@ -26,42 +27,79 @@ export const metadata = pageMeta({
 export default function Home() {
   return (
     <>
-      {/* ── Vision, with the whale ─────────────────────────── */}
-      <section aria-labelledby="hero-title" className="px-3 pt-4 sm:px-5">
-        <div className="on-dark relative mx-auto max-w-[1360px] overflow-hidden rounded-lg bg-ink-950 text-ink-200">
-          <div
-            aria-hidden="true"
-            className="absolute left-[30%] top-[-20%] h-[640px] w-[900px] -translate-x-1/2 rounded-full opacity-60 blur-3xl"
-            style={{ background: "radial-gradient(closest-side, rgb(var(--accent) / 0.8), transparent)" }}
-          />
-          <div aria-hidden="true" className="grain absolute inset-0 opacity-50" />
-          <div className="relative z-10 mx-auto max-w-[880px] px-5 pt-6 text-center sm:px-10 sm:pt-16">
-            <WhaleSceneCompact />
-            <p className="mt-2 text-[15px] font-medium text-ink-300 sm:mt-0">{HOME.pill}</p>
-            <h1 id="hero-title" className="h-display mt-6 text-[46px] sm:text-[68px] lg:text-[80px]">
-              {BRAND_LINE}
-            </h1>
-            <p className="mx-auto mt-6 max-w-[42rem] text-pretty text-[21px] font-medium leading-[1.4] sm:text-[26px]">
-              <span className="block text-ink-200">{HERO_LINES.before}</span>
-              <span className="block text-accent-soft">{HERO_LINES.after}</span>
+      {/* ── The company's story, with the whale ──────────────── */}
+      <Journey scene={STORY.scene}>
+        <Beat n={0} labelledBy="hero-title">
+          <h1 id="hero-title" className="h-display text-[52px] sm:text-[72px] lg:text-[84px]">
+            {BRAND_LINE}
+          </h1>
+          <p className="mt-6">{HERO_LINES.line}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#product" className="btn-primary !px-6 !py-3.5 !text-[16px]">
+              {HOME.toProduct}
+            </a>
+            <Link href={CTA.demo.href} className="btn btn-ghost !border-white/60 !px-6 !py-3.5 !text-[16px] hover:!border-white">
+              {CTA.demo.label}
+            </Link>
+          </div>
+        </Beat>
+        <Beat n={1} labelledBy="scattered-title">
+          <h2 id="scattered-title" className="h-section">
+            {HERO_LINES.before}
+          </h2>
+          <p className="mt-6">{STORY.scattered}</p>
+        </Beat>
+        <Beat n={2} labelledBy="whale-title">
+          <h2 id="whale-title" className="h-section">
+            {STORY.why.title}
+          </h2>
+          <p className="mt-6">{STORY.why.text}</p>
+          <p className="mt-4 font-semibold">{STORY.why.after}</p>
+        </Beat>
+        <Beat n={3} labelledBy="connected-title">
+          <h2 id="connected-title" className="h-section">
+            {HERO_LINES.after}
+          </h2>
+          {STORY.connected.map((t) => (
+            <p key={t} className="mt-5">
+              {t}
             </p>
-            <p className="mx-auto mt-5 max-w-[38rem] text-pretty text-[17px] leading-[1.55] text-ink-300 sm:text-[19px]">
-              {HERO_LINES.line}
-            </p>
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <a href="#product" className="btn-accent !px-6 !py-3.5 !text-[16px]">
-                {HOME.toProduct}
-              </a>
-              <Link href={CTA.demo.href} className="btn btn-ghost !px-6 !py-3.5 !text-[16px]">
-                {CTA.demo.label}
+          ))}
+        </Beat>
+        <Beat n={4} labelledBy="why-title">
+          <h2 id="why-title" className="h-section">
+            {STORY.founder.title}
+          </h2>
+          <p className="mt-6">{STORY.founder.note}</p>
+          <p className="mt-4 font-semibold">{STORY.founder.want}</p>
+          <div className="mt-7 flex items-center gap-4">
+            <FounderAvatar size={56} className="ring-2 ring-white/40" />
+            <div>
+              <span className="block font-semibold">{company.founder}</span>
+              <Link href="/about#note-title" className="link-arrow">
+                {STORY.founder.more}
               </Link>
             </div>
           </div>
-          <div className="pointer-events-none relative px-2 pb-10 sm:-mt-4 sm:px-6 sm:pb-8">
-            <WhaleScene />
-          </div>
-        </div>
-      </section>
+        </Beat>
+        <Beat n={5} labelledBy="decide-title">
+          <h2 id="decide-title" className="h-section">
+            {deyora.promise}
+          </h2>
+          <p className="mt-6">{STORY.decide}</p>
+        </Beat>
+        <Beat n={6} labelledBy="vision-title">
+          <h2 id="vision-title" className="h-section">
+            {deyora.vision}
+          </h2>
+          <p className="mt-6">{STORY.vision.after}</p>
+          <p className="mt-6">
+            <Link href="/about#vision" className="link-arrow">
+              {STORY.vision.more}
+            </Link>
+          </p>
+        </Beat>
+      </Journey>
 
       {/* ── The idea, from the manifesto (shown once the founder signs it) ── */}
       {MANIFESTO_SHOWN ? (
@@ -129,29 +167,25 @@ export default function Home() {
 
       {/* ── The team ─────────────────────────────────────────── */}
       <Section dark labelledBy="team-title">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
-          <figure data-reveal>
-            <Eyebrow>
-              <span id="team-title">{HOME.team.eyebrow}</span>
-            </Eyebrow>
-            <h2 className="h-section mt-5 text-white">{HOME.team.title}</h2>
-            <blockquote className="mt-8 font-serif text-[24px] leading-[1.4] text-white sm:text-[28px]">
-              &ldquo;{HOME.team.quote}&rdquo;
-            </blockquote>
-            <figcaption className="mt-6 flex items-center gap-4">
-              <FounderAvatar size={56} className="ring-4 ring-white/10" />
+        <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
+          <div data-reveal>
+            <h2 id="team-title" className="h-section text-white">
+              {HOME.team.title}
+            </h2>
+            <div className="mt-8 flex items-center gap-4">
+              <FounderAvatar size={72} className="ring-4 ring-white/10" />
               <span>
-                <span className="block text-white">{company.founder}</span>
-                <span className="block text-[14px] text-ink-400">
+                <span className="block text-[20px] text-white">{company.founder}</span>
+                <span className="block text-[15px] text-ink-300">
                   {company.founderTitle}, {company.brand}
                 </span>
               </span>
-            </figcaption>
+            </div>
             <div className="mt-5">
               <FounderLinks dark />
             </div>
-          </figure>
-          <div data-reveal className="self-end">
+          </div>
+          <div data-reveal>
             <ul className="grid gap-4">
               {people.map((p) => (
                 <li key={p.name} className="flex items-center gap-4 rounded-lg border border-white/10 bg-white/[0.03] p-5">

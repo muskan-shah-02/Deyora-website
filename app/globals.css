@@ -143,77 +143,14 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* the whale on the home page (components/Whale.tsx; a153's dolphin until 23 Oct 2026). Its pulses grow from the head over six seconds,
-   and each hidden shape lights up as a pulse reaches it, then fades. Transform and opacity only; a still frame when
-   motion is reduced (every shape lit, the pulses drawn); no blur on phones. */
-.dl-ring {
-  fill: none;
-  stroke: rgb(var(--accent-soft));
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
-  transform-box: view-box;
-  opacity: 0;
-  animation: dl-grow 6s linear infinite, dl-fade 6s ease-out infinite;
+/* Deep water behind the home page story's words (components/Beat.tsx): from below on a phone, from the left on a wide
+   screen, where the words are. */
+.story-shade {
+  background: linear-gradient(to bottom, rgb(4 21 63 / 0) 32%, rgb(4 21 63 / 0.72) 54%, rgb(4 21 63 / 0.72) 86%, rgb(4 21 63 / 0));
 }
-.dl-ring-2 {
-  stroke-width: 1.2;
-  animation-delay: 0.45s, 0.45s;
-}
-.dl-hidden {
-  fill: none;
-  stroke: rgb(var(--accent-soft));
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-  opacity: 0.1;
-  animation: dl-reveal 6s ease-out infinite;
-}
-.dl-swim {
-  transform-box: view-box;
-  transform-origin: 20% 60%;
-  animation: dl-swim 6s ease-in-out infinite;
-}
-@keyframes dl-grow {
-  from { transform: scale(0.04); }
-  to { transform: scale(1); }
-}
-@keyframes dl-fade {
-  0% { opacity: 0; }
-  6% { opacity: 0.75; }
-  70% { opacity: 0.18; }
-  100% { opacity: 0; }
-}
-@keyframes dl-reveal {
-  0% { opacity: 0.95; }
-  45%, 100% { opacity: 0.1; }
-}
-@keyframes dl-swim {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-6px) rotate(-1.2deg); }
-}
-/* The 3D whale's canvas (components/WhaleCanvas.tsx) runs to the card's edges and reaches up behind the actions; its
-   top fades into the hero, so the water rises out of the dark with no edge. */
-.whale-canvas {
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48%);
-  mask-image: linear-gradient(to bottom, transparent, #000 48%);
-}
-@media (prefers-reduced-motion: reduce) {
-  .dl-ring,
-  .dl-hidden,
-  .dl-swim {
-    animation: none !important;
-  }
-  .dl-ring {
-    opacity: 0.4;
-    transform: scale(0.42);
-  }
-  .dl-ring-2 {
-    opacity: 0.22;
-    transform: scale(0.78);
-  }
-  .dl-hidden {
-    opacity: 0.85;
+@media (min-width: 1024px) {
+  .story-shade {
+    background: linear-gradient(to right, rgb(4 21 63 / 0.82), rgb(4 21 63 / 0.6) 32%, rgb(4 21 63 / 0) 62%);
   }
 }
 

@@ -19,11 +19,39 @@ export const HERO_LINES = {
   line: "We bring together what your company knows, connect it to what it does, and show you what needs attention.",
 };
 
+/**
+ * The company's story under the headline, told in seven moments with the whale (the founder, 25 Dec 2026: more about
+ * the company, its vision, its strength and why it exists; "Keep the whale"). The whale's reason is true of the
+ * animal: humpbacks gather scattered fish with a ring of bubbles (docs/CLAIMS_REGISTER.md). The founder's words are
+ * from the note on /about and the team section, unchanged. `HERO_LINES` gives two of the titles.
+ */
+export const STORY = {
+  /** The scene's description for a screen reader. */
+  scene:
+    "A 3D scene behind the words: a person in a small boat, a humpback whale below, and business records adrift in the water. The whale swims in a circle and breathes out a ring of bubbles, and the records gather inside it, joined by threads. One turns red and rises to the person's hand.",
+  scattered:
+    "A delivery date sits in an email. A new price is in a WhatsApp chat. The stock is in Excel and the order is in the ERP. You are the person in the boat: you see the surface. What slipped, you hear from a customer.",
+  why: {
+    title: "Why a whale?",
+    text: "Fish are scattered through the sea. So a humpback dives below them, swims in a circle and breathes out. The bubbles rise like a net, and what was scattered comes together.",
+    after: "We saw our own work in that.",
+  },
+  connected: [
+    "We build the net for what your company knows. The order meets the supplier's date. The invoice meets the payment. When two of them disagree, that is the one we show you, with the record behind it.",
+    "Nobody in a busy company has the time to do this. It is the one thing we do.",
+  ],
+  founder: {
+    title: "Why I started Deyora.",
+    note: "Founders and company owners carry the whole business in their heads. The information exists somewhere, but it is scattered, and nobody has the time to put it side by side.",
+    want: "I want to make life easier for the people who run companies. Less time chasing. More time deciding.",
+    more: "Read the full note",
+  },
+  decide:
+    "The whale gathers. It never takes the oars. What we build brings up what needs you and shows its reasons. A person decides, every time.",
+  vision: { after: "One boat at a time. That is what we are building towards.", more: "Our vision and mission" },
+};
+
 export const HOME = {
-  /** The drawing's description for a screen reader. */
-  whale:
-    "A drawing: a whale sends out pulses of sound that ripple through dark water, and as each pulse passes, hidden shapes light up: a document, a box, a coin and a calendar.",
-  pill: "Deyora Intelligence",
   toProduct: "Our first product",
   product: {
     eyebrow: "Our first product",
@@ -54,7 +82,6 @@ export const HOME = {
   team: {
     eyebrow: "The team",
     title: "The people behind Deyora.",
-    quote: "I want to make life easier for the people who run companies. Less time chasing. More time deciding.",
     more: "About us",
   },
   talk: {
