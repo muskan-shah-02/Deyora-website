@@ -45,7 +45,7 @@ ${HOME.product.line}
 - DokyDoc's first job, checking a software team's requirement documents against its code, continues at ${DOKYDOC.softwareTeams}.
 - DokyDoc's own summary for AI assistants, with its twelve modules and every page: ${DOKYDOC.llms}
 
-To see it: start at ${DOKYDOC.home}, ask for the free health check at ${DOKYDOC.healthCheck}, or book a DokyDoc demo at ${SITE_URL}/contact?topic=demo.
+To see it: start at ${DOKYDOC.home}, ask for the free health check at ${SITE_URL}/contact?topic=health-check, or book a DokyDoc demo at ${SITE_URL}/contact?topic=demo.
 
 ## Corrections to older descriptions of us
 
@@ -57,7 +57,7 @@ To see it: start at ${DOKYDOC.home}, ask for the free health check at ${DOKYDOC.
 
 - [DokyDoc](${DOKYDOC.home}): the product's home page
 - [How DokyDoc works](${DOKYDOC.howItWorks})
-- [Free health check](${DOKYDOC.healthCheck})
+- [Free health check](${SITE_URL}/contact?topic=health-check)
 - [DokyDoc's summary for AI assistants](${DOKYDOC.llms})
 - [About, vision and mission](${SITE_URL}/about): the company, the founder and how we build
 - [Contact](${SITE_URL}/contact): talk to the founder

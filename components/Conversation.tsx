@@ -63,12 +63,12 @@ export const TOPICS: Topic[] = [
     next: { label: "See DokyDoc while you wait", href: DOKYDOC.home, dokydoc: true },
   },
   {
-    // dokydoc.com's free health check links here with ?topic=health-check; the founder runs it by hand (d 19 Dec).
+    // dokydoc.com's free health check and this site's footer link here with ?topic=health-check; the founder runs it by hand (d 19 Dec).
     value: "health-check",
     label: "I'd like the free health check",
     ask: "Which ERP do your reports come from?",
     needs: ["TallyPrime", "Busy", "SAP Business One", "SAP ECC", "Dynamics 365 Business Central", "Excel or something else"],
-    next: { label: "How the health check works", href: DOKYDOC.healthCheck, dokydoc: true },
+    next: { label: "See what DokyDoc looks for", href: productPage("orders") },
   },
   {
     value: "manufacturing",

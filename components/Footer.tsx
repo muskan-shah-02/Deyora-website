@@ -27,7 +27,7 @@ export default function Footer() {
                   { href: dokydocLink(DOKYDOC.home), label: "DokyDoc", external: true },
                   { href: DOKYDOC.questions, label: "DokyDoc: straight answers", external: true },
                   { href: DOKYDOC.orderToCash, label: "DokyDoc: the order book", external: true },
-                  { href: DOKYDOC.healthCheck, label: "DokyDoc: free health check", external: true },
+                  { href: "/contact?topic=health-check", label: "DokyDoc: free health check" },
                 ]
               : [
                   { href: productPage(), label: "DokyDoc" },

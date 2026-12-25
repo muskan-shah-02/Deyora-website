@@ -65,7 +65,6 @@ export const DOKYDOC = {
   // dokydoc.com's own public pages (t155), linked from the footer once its home page is live.
   questions: `${DOKYDOC_ORIGIN}/trust#questions`,
   orderToCash: `${DOKYDOC_ORIGIN}/modules/order-book`,
-  healthCheck: `${DOKYDOC_ORIGIN}/health-check`,
   softwareTeams: `${DOKYDOC_ORIGIN}/software-teams`,
   howItWorks: `${DOKYDOC_ORIGIN}/how-it-works`,
   llms: `${DOKYDOC_ORIGIN}/llms.txt`,
