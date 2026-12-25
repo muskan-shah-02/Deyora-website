@@ -143,10 +143,12 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* Deep water behind the home page story's words (components/Beat.tsx): from below on a phone, from the left on a wide
-   screen, where the words are. */
-.story-shade {
-  background: linear-gradient(to bottom, rgb(4 21 63 / 0) 32%, rgb(4 21 63 / 0.72) 54%, rgb(4 21 63 / 0.72) 86%, rgb(4 21 63 / 0));
+/* Deep water behind the home page story's words (components/Beat.tsx): from the left on a wide screen; on a phone from
+   where the words start, 42svh down, however tall they are. */
+@media (max-width: 1023px) {
+  .story-words {
+    background: linear-gradient(to bottom, rgb(4 21 63 / 0) calc(42svh - 7rem), rgb(4 21 63 / 0.74) calc(42svh - 0.5rem), rgb(4 21 63 / 0.74) calc(100% - 12svh), rgb(4 21 63 / 0));
+  }
 }
 @media (min-width: 1024px) {
   .story-shade {

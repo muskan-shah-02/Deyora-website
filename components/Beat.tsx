@@ -23,7 +23,7 @@ export default function Beat({ n, labelledBy, children }: { n: number; labelledB
         aria-hidden="true"
         className="story-shade absolute inset-0"
       />
-      <div className={`container-page relative ${n ? "pb-[20svh]" : "pb-[8svh]"} pt-[42svh] lg:py-24`}>
+      <div className={`container-page story-words relative ${n ? "pb-[20svh]" : "pb-[8svh]"} pt-[42svh] lg:py-24`}>
         <div className="pointer-events-auto max-w-[31rem] [&_p]:text-pretty [&_p]:text-[18px] [&_p]:leading-[1.55] sm:[&_p]:text-[20px]">{children}</div>
       </div>
     </section>

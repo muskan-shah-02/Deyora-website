@@ -2,7 +2,9 @@ import { ImageResponse } from "next/og";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-export const alt = "Deyora Intelligence: run your company on evidence, not guesswork.";
+import { BRAND_LINE, HERO_LINE } from "@/lib/home";
+
+export const alt = "Deyora Intelligence: see what's hidden.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -30,10 +32,10 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 72, lineHeight: 1.05, letterSpacing: -1.5, maxWidth: 980 }}>
-            Run your company on evidence, not guesswork.
+            {BRAND_LINE}
           </div>
           <div style={{ fontSize: 28, marginTop: 26, color: "#A9BCFF", fontFamily: "sans-serif" }}>
-            Intelligence for the people who run companies. It prepares. You decide.
+            {HERO_LINE}
           </div>
         </div>
       </div>

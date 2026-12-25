@@ -42,6 +42,14 @@ const CASE_INDUSTRY: Record<string, string> = {
 
 export const TOPICS: Topic[] = [
   {
+    // The company's own door (the founder, 25 Dec 2026): a problem no product covers yet.
+    value: "problem",
+    label: "I have a hard problem to solve",
+    ask: "Which is closest?",
+    needs: ["It keeps coming back", "Too much information, no clear answer", "Only one person knows how it works", "No software fits it", "Something else"],
+    next: { label: "How we build", href: "/about#build-title" },
+  },
+  {
     value: "demo",
     label: "I'd like a DokyDoc demo",
     ask: "Which would you like to see?",

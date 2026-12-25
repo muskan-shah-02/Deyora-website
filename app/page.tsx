@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { company, deyora, DOKYDOC, people } from "@/lib/site";
 import { CTA } from "@/lib/story";
-import { BRAND_LINE, HERO_LINES, HOME, STORY } from "@/lib/home";
+import { BRAND_LINE, HERO_LINE, HOME, STORY } from "@/lib/home";
 import { MANIFESTO, MANIFESTO_SHOWN } from "@/lib/manifesto";
 import { pageMeta } from "@/lib/meta";
 import { Eyebrow, Section } from "@/components/ui";
@@ -20,7 +20,7 @@ import { PersonAvatar } from "@/components/People";
  */
 export const metadata = pageMeta({
   description:
-    "Deyora Intelligence is building intelligence that shows the people who run companies what is hidden in their own records. Our first product: DokyDoc.",
+    "Deyora Intelligence takes on the problems companies have learned to live with, and builds the intelligence to solve them. Our first product: DokyDoc.",
   path: "/",
 });
 
@@ -33,21 +33,21 @@ export default function Home() {
           <h1 id="hero-title" className="h-display text-[52px] sm:text-[72px] lg:text-[84px]">
             {BRAND_LINE}
           </h1>
-          <p className="mt-6">{HERO_LINES.line}</p>
+          <p className="mt-6">{HERO_LINE}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#product" className="btn-primary !px-6 !py-3.5 !text-[16px]">
+            <Link href={HOME.bring.href} className="btn-primary !px-6 !py-3.5 !text-[16px]">
+              {HOME.bring.label}
+            </Link>
+            <a href="#product" className="btn btn-ghost !border-white/60 !px-6 !py-3.5 !text-[16px] hover:!border-white">
               {HOME.toProduct}
             </a>
-            <Link href={CTA.demo.href} className="btn btn-ghost !border-white/60 !px-6 !py-3.5 !text-[16px] hover:!border-white">
-              {CTA.demo.label}
-            </Link>
           </div>
         </Beat>
-        <Beat n={1} labelledBy="scattered-title">
-          <h2 id="scattered-title" className="h-section">
-            {HERO_LINES.before}
+        <Beat n={1} labelledBy="surface-title">
+          <h2 id="surface-title" className="h-section">
+            {STORY.surface.title}
           </h2>
-          <p className="mt-6">{STORY.scattered}</p>
+          <p className="mt-6">{STORY.surface.text}</p>
         </Beat>
         <Beat n={2} labelledBy="whale-title">
           <h2 id="whale-title" className="h-section">
@@ -56,11 +56,11 @@ export default function Home() {
           <p className="mt-6">{STORY.why.text}</p>
           <p className="mt-4 font-semibold">{STORY.why.after}</p>
         </Beat>
-        <Beat n={3} labelledBy="connected-title">
-          <h2 id="connected-title" className="h-section">
-            {HERO_LINES.after}
+        <Beat n={3} labelledBy="system-title">
+          <h2 id="system-title" className="h-section">
+            {STORY.system.title}
           </h2>
-          {STORY.connected.map((t) => (
+          {STORY.system.text.map((t) => (
             <p key={t} className="mt-5">
               {t}
             </p>
@@ -93,11 +93,14 @@ export default function Home() {
             {deyora.vision}
           </h2>
           <p className="mt-6">{STORY.vision.after}</p>
-          <p className="mt-6">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Link href={HOME.bring.href} className="btn-primary !px-6 !py-3.5 !text-[16px]">
+              {HOME.bring.label}
+            </Link>
             <Link href="/about#vision" className="link-arrow">
               {STORY.vision.more}
             </Link>
-          </p>
+          </div>
         </Beat>
       </Journey>
 

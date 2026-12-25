@@ -9,49 +9,53 @@ import { deyora } from "@/lib/site";
 /** a155: the brand line, the home page's headline, with the whale. */
 export const BRAND_LINE = "See what's hidden.";
 
-/**
- * The two lines and the sentence under the brand line: the founder's choice of 16 Oct 2026 (board answer a155's
- * review, Q41), replacing the three vision options. The vision itself stays on /about#vision.
- */
-export const HERO_LINES = {
-  before: "Your company's knowledge: scattered.",
-  after: "Your company brain: connected.",
-  line: "We bring together what your company knows, connect it to what it does, and show you what needs attention.",
-};
+/** Under the brand line. Deyora is the company that takes on hard problems; the detail of orders and stock is DokyDoc's. */
+export const HERO_LINE =
+  "We take on the problems companies have learned to live with, and build the intelligence to solve them.";
 
 /**
- * The company's story under the headline, told in seven moments with the whale (the founder, 25 Dec 2026: more about
- * the company, its vision, its strength and why it exists; "Keep the whale"). The whale's reason is true of the
- * animal: humpbacks gather scattered fish with a ring of bubbles (docs/CLAIMS_REGISTER.md). The founder's words are
- * from the note on /about and the team section, unchanged. `HERO_LINES` gives two of the titles.
+ * The company's story under the headline, told in seven moments with the whale (the founder, 25 Dec 2026: Deyora is
+ * "the bigger picture", DokyDoc is one product of it; "an intelligence of intelligence system", "out of the box
+ * thinking"; "Keep the whale"). So: the whale is the company, which makes a tool for each problem, and DokyDoc is the
+ * first of those tools. The whale's facts and the sentence on several intelligences are in docs/CLAIMS_REGISTER.md.
+ * The founder's words are from the note on /about, unchanged. No order, invoice or stock here: that is dokydoc.com.
  */
 export const STORY = {
   /** The scene's description for a screen reader. */
   scene:
-    "A 3D scene behind the words: a person in a small boat, a humpback whale below, and business records adrift in the water. The whale swims in a circle and breathes out a ring of bubbles, and the records gather inside it, joined by threads. One turns red and rises to the person's hand.",
-  scattered:
-    "A delivery date sits in an email. A new price is in a WhatsApp chat. The stock is in Excel and the order is in the ERP. You are the person in the boat: you see the surface. What slipped, you hear from a customer.",
+    "A 3D scene behind the words: a person in a small boat, a humpback whale below, and hundreds of small points of light scattered in the dark water. The whale swims in a circle and breathes out a ring of bubbles, and the points gather inside it into seven different forms, joined by threads of light. One form rises to the person's hand. At the end there are many boats, each with a form of its own below it.",
+  surface: {
+    title: "The hard part is under the surface.",
+    text: "Every company has a problem it now calls normal. New software was bought. People work around it. It is still there. From the boat, everyone sees the waves. Nobody sees what makes them.",
+  },
   why: {
     title: "Why a whale?",
-    text: "Fish are scattered through the sea. So a humpback dives below them, swims in a circle and breathes out. The bubbles rise like a net, and what was scattered comes together.",
-    after: "We saw our own work in that.",
+    text: "A humpback has no hands and no net. So it makes a net from its own breath. It dives, swims in a circle and breathes out, and the bubbles close around what was scattered. Scientists call that net a tool, and think the whale adjusts each one.",
+    after: "That is out-of-the-box thinking. It is how we work.",
   },
-  connected: [
-    "We build the net for what your company knows. The order meets the supplier's date. The invoice meets the payment. When two of them disagree, that is the one we show you, with the record behind it.",
-    "Nobody in a busy company has the time to do this. It is the one thing we do.",
-  ],
+  system: {
+    title: "An intelligence made of intelligences.",
+    text: [
+      "A hard problem needs more than one kind of thinking. So we do not build one clever machine. We build several, each with one job. One reads. One calculates. One checks. One explains.",
+      "Then we join them, so they think as one. When two of them disagree, that is where we look.",
+    ],
+  },
   founder: {
     title: "Why I started Deyora.",
-    note: "Founders and company owners carry the whole business in their heads. The information exists somewhere, but it is scattered, and nobody has the time to put it side by side.",
-    want: "I want to make life easier for the people who run companies. Less time chasing. More time deciding.",
+    note: "Founders and company owners carry the whole business in their heads. I want to bring intelligence and out-of-the-box thinking to every industry, and make that job easier.",
+    want: "Less time chasing information and fixing what slipped. More time thinking, building and deciding.",
     more: "Read the full note",
   },
   decide:
-    "The whale gathers. It never takes the oars. What we build brings up what needs you and shows its reasons. A person decides, every time.",
-  vision: { after: "One boat at a time. That is what we are building towards.", more: "Our vision and mission" },
+    "The whale makes the net. It never takes the oars. However clever a system is, it has to show its reasons, and a person makes the call.",
+  vision: {
+    after: "Every problem needs a net of its own. DokyDoc is our first, made for Indian manufacturers. The same thinking goes under the next one.",
+    more: "Our vision and mission",
+  },
 };
 
 export const HOME = {
+  bring: { label: "Bring us a problem", href: "/contact?topic=problem" },
   toProduct: "Our first product",
   product: {
     eyebrow: "Our first product",
@@ -71,11 +75,11 @@ export const HOME = {
       },
       {
         t: "Every finding shows its record.",
-        d: "Each risk DokyDoc lists opens to the order, payment or supply it came from, in the report your ERP exported.",
+        d: "We ask nobody to trust a clever machine. Each finding opens to the record it came from, so you can check it yourself.",
       },
       {
         t: "Measured, not promised.",
-        d: "A DokyDoc check is switched on only after it finds the right answers on test records whose answers are kept hidden from it. We say what we measured, not what we hope.",
+        d: "A check is switched on only after it finds the right answers on test records whose answers are kept hidden from it. We say what we measured, not what we hope.",
       },
     ],
   },
@@ -86,6 +90,6 @@ export const HOME = {
   talk: {
     eyebrow: "Talk to us",
     title: "Two taps and an email.",
-    lede: "You talk to the founder. Tell us where things slip in your business.",
+    lede: "You talk to the founder. Tell us about the problem your company has learned to live with.",
   },
 };

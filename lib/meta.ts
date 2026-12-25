@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/site";
  * merging it (a page that set only a title lost its share image and site
  * name), so each page sets the whole thing, with its own URL.
  */
-const image = { url: "/opengraph-image", width: 1200, height: 630, alt: "Deyora Intelligence: run your company on evidence, not guesswork." };
+const image = { url: "/opengraph-image", width: 1200, height: 630, alt: "Deyora Intelligence: see what's hidden." };
 
 export function pageMeta({ title, description, path }: { title?: string; description: string; path: string }): Metadata {
   const ogTitle = title ? `${title} · Deyora Intelligence` : "Deyora Intelligence";

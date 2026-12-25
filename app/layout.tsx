@@ -16,7 +16,7 @@ import { SITE_URL, company, people } from "@/lib/site";
  */
 
 const description =
-  "Intelligence for the people who run companies. DokyDoc shows Indian manufacturers which orders, payments and supplies are at risk, from their ERP reports.";
+  "Deyora Intelligence takes on the problems companies have learned to live with, and builds the intelligence to solve them. Our first product: DokyDoc.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
