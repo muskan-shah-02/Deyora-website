@@ -80,7 +80,6 @@ export const HOME = {
     ],
   },
   team: {
-    eyebrow: "The team",
     title: "The people behind Deyora.",
     more: "About us",
   },
