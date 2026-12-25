@@ -117,7 +117,7 @@ export const STORY = {
   coming: [
     "Using it on your own company's records.",
     "Recording your decisions and goals, and what happened after.",
-    "Connecting Zoho Books, Zoho CRM and HubSpot.",
+    "Connecting Zoho Books, QuickBooks and HubSpot.",
     "Alerts by email, Slack or Teams.",
     "Signed reports you can send to a customer.",
     "More checks.",
