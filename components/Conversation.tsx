@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { company, DOKYDOC, dokydocLink, productPage, whenDemoUp } from "@/lib/site";
+import { company, DOKYDOC, dokydocLink, PHONE_ASKED_FROM, productPage, whenDemoUp } from "@/lib/site";
 import { FREE_LOOK } from "@/lib/story";
 import offers from "@/lib/offers.json";
 import { EMAIL_RE, firstName, guessIdentity } from "@/lib/identity";
@@ -20,6 +20,9 @@ import { ForgetMe, readJourney, useVisitor, type Journey } from "@/components/Vi
  */
 const FORM_NAME = "contact";
 const FORM_ENDPOINT = "/__forms.html";
+
+/** Never before the day the privacy notice says so. Read only after the visitor has tapped, so in the browser. */
+const asksPhone = () => PHONE_ASKED_FROM !== "" && Date.now() >= Date.parse(`${PHONE_ASKED_FROM}T00:00:00+05:30`);
 
 type Topic = {
   value: string;
@@ -171,8 +174,10 @@ function ConversationInner({ initialTopic }: { initialTopic?: string }) {
   const [note, setNote] = useState("");
   const [noteOpen, setNoteOpen] = useState(false);
   const [editing, setEditing] = useState(false);
-  const [nameIn, setNameIn] = useState("");
-  const [companyIn, setCompanyIn] = useState("");
+  // null until the visitor types there: what we know or guess stands until then.
+  const [nameIn, setNameIn] = useState<string | null>(null);
+  const [companyIn, setCompanyIn] = useState<string | null>(null);
+  const [phone, setPhone] = useState("");
   const [emailError, setEmailError] = useState(false);
   const [journey, setJourney] = useState<Journey | null>(null);
   const [state, setState] = useState<SendState>("idle");
@@ -204,17 +209,16 @@ function ConversationInner({ initialTopic }: { initialTopic?: string }) {
     );
   }, [visitor.ready, fromUrl, industry, personaId]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Returning visitors who told us their name before see it filled in.
-  useEffect(() => {
-    if (visitor.name) setNameIn(visitor.name);
-    if (visitor.company) setCompanyIn(visitor.company);
-  }, [visitor.name, visitor.company]);
-
   const topic = TOPICS.find((t) => t.value === topicId) || null;
   const guess = useMemo(() => guessIdentity(email), [email]);
   const emailOk = EMAIL_RE.test(email.trim());
-  const name = (editing || visitor.name ? nameIn : guess.name || "").trim();
-  const org = (editing || visitor.company ? companyIn : guess.company || "").trim();
+  const nameShown = nameIn ?? visitor.name ?? guess.name ?? "";
+  const orgShown = companyIn ?? visitor.company ?? guess.company ?? "";
+  const name = nameShown.trim();
+  const org = orgShown.trim();
+  // A Gmail address says no company, and info@ says no name: ask, instead of sending a blank.
+  const known = Boolean((visitor.name || guess.name) && (visitor.company || guess.company));
+  const asksWho = editing || (emailOk && !known);
 
   useEffect(() => {
     if (need) setJourney(readJourney());
@@ -239,12 +243,6 @@ function ConversationInner({ initialTopic }: { initialTopic?: string }) {
     if (p && p !== visitor.persona?.id) visitor.choose(p);
   }
 
-  function startEditing() {
-    setNameIn(name);
-    setCompanyIn(org);
-    setEditing(true);
-  }
-
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!emailOk) {
@@ -266,6 +264,7 @@ function ConversationInner({ initialTopic }: { initialTopic?: string }) {
       email: email.trim(),
       name,
       company: org,
+      phone: phone.trim(),
       // The email's subject, so an enquiry stands out in the mailbox (Netlify reads a field with this name).
       subject: `Website enquiry: ${topic?.label || "Something else"}${name || org ? `, from ${[name, org].filter(Boolean).join(", ")}` : ""}`,
       // Never empty: Netlify's spam filter works on what is written, and holds back what it doubts without an email.
@@ -415,39 +414,44 @@ function ConversationInner({ initialTopic }: { initialTopic?: string }) {
               <div id="who-line" aria-live="polite" className="text-[14.5px] text-text-soft">
                 {emailError ? (
                   <p className="text-warn">That email address does not look complete.</p>
-                ) : editing ? (
+                ) : asksWho ? (
                   <div className="grid gap-3 sm:grid-cols-2">
                     <label className="block">
-                      <span className="text-[13px] text-text-mute">Your name</span>
-                      <input className={`${field} mt-1`} name="name" autoComplete="name" value={nameIn} onChange={(e) => setNameIn(e.target.value)} />
+                      <span className="text-[13px] text-text-mute">Your name (optional)</span>
+                      <input className={`${field} mt-1`} name="name" autoComplete="name" value={nameShown} onChange={(e) => setNameIn(e.target.value)} />
                     </label>
                     <label className="block">
-                      <span className="text-[13px] text-text-mute">Company</span>
-                      <input className={`${field} mt-1`} name="company" autoComplete="organization" value={companyIn} onChange={(e) => setCompanyIn(e.target.value)} />
+                      <span className="text-[13px] text-text-mute">Company (optional)</span>
+                      <input className={`${field} mt-1`} name="company" autoComplete="organization" value={orgShown} onChange={(e) => setCompanyIn(e.target.value)} />
                     </label>
                   </div>
-                ) : emailOk && (name || org) ? (
+                ) : emailOk ? (
                   <p>
-                    I&rsquo;ll say hello to <strong className="font-medium text-text">{name || "you"}</strong>
-                    {org ? (
-                      <>
-                        {" "}
-                        from <strong className="font-medium text-text">{org}</strong>
-                      </>
-                    ) : null}
-                    .{" "}
-                    <button type="button" onClick={startEditing} className="text-brand-700 underline underline-offset-4">
+                    I&rsquo;ll say hello to <strong className="font-medium text-text">{name}</strong> from{" "}
+                    <strong className="font-medium text-text">{org}</strong>.{" "}
+                    <button type="button" onClick={() => setEditing(true)} className="text-brand-700 underline underline-offset-4">
                       Not right? Edit
                     </button>
                   </p>
-                ) : emailOk ? (
-                  <button type="button" onClick={startEditing} className="text-brand-700 underline underline-offset-4">
-                    Add your name and company (optional)
-                  </button>
                 ) : (
                   <p className="text-text-mute">We fill in your name and company from your email. You can change them.</p>
                 )}
               </div>
+
+              {asksPhone() ? (
+                <label className="block">
+                  <span className="text-[13px] text-text-mute">Phone number (optional)</span>
+                  <input
+                    className={`${field} mt-1`}
+                    type="tel"
+                    name="phone"
+                    autoComplete="tel"
+                    maxLength={40}
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                  />
+                </label>
+              ) : null}
 
               {noteOpen ? (
                 <label className="block">

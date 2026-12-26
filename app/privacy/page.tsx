@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { company, DOKYDOC, DOKYDOC_V2_RELEASE_DAY, DOKYDOC_V2_RELEASED } from "@/lib/site";
+import { company, DOKYDOC, DOKYDOC_V2_RELEASE_DAY, DOKYDOC_V2_RELEASED, PHONE_ASKED_FROM } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
 import { Eyebrow } from "@/components/ui";
 import { ForgetMe } from "@/components/Visitor";
@@ -17,8 +17,14 @@ export const metadata = pageMeta({
  * approved by the founder. EFFECTIVE is the day this version goes live on main: never earlier, and never backdated.
  * A later change follows "Changes to this notice" below and adds a row to CHANGE_LOG.
  */
-const VERSION = "2.0";
-const EFFECTIVE = "13 October 2026";
+const V2_EFFECTIVE = "13 October 2026";
+
+/** Version 2.1 adds one kind of personal data, an optional phone number, from PHONE_ASKED_FROM (lib/site.ts). */
+const PHONE_DAY = PHONE_ASKED_FROM
+  ? new Date(`${PHONE_ASKED_FROM}T00:00:00+05:30`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" })
+  : null;
+const VERSION = PHONE_DAY ? "2.1" : "2.0";
+const EFFECTIVE = PHONE_DAY || V2_EFFECTIVE;
 
 /**
  * A clarification under "Changes to this notice" (D6's change log; t157, 13 Oct 2026): a complaint to the Board is made
@@ -35,7 +41,7 @@ const BOARD_ROUTE_CLARIFIED: string = "14 October 2026";
  */
 const CHANGE_LOG: [string, string][] = [
   [
-    EFFECTIVE,
+    V2_EFFECTIVE,
     "Version 2.0. Adds emails to us, the people we contact for business, who receives personal data and where, your rights in full, children, security and these change rules. The contact form rests on s.7(a) instead of consent. Replaces the notice effective 1 October 2026",
   ],
   ...(BOARD_ROUTE_CLARIFIED
@@ -51,6 +57,14 @@ const CHANGE_LOG: [string, string][] = [
         [
           DOKYDOC_V2_RELEASE_DAY,
           "Points to the Personal Data We Handle list of the DokyDoc Privacy Policy, now published, and says that business records an organisation sends us for a review are handled as its Data Processor. No kind of personal data or purpose is added",
+        ],
+      ] as [string, string][])
+    : []),
+  ...(PHONE_DAY
+    ? ([
+        [
+          PHONE_DAY,
+          "Version 2.1. Adds a phone number, if you choose to give one, to what the contact form sends. No purpose is added",
         ],
       ] as [string, string][])
     : []),
@@ -232,8 +246,9 @@ export default function Privacy() {
           <section>
             <h2>The contact form</h2>
             <p className="mt-3">
-              <strong>What you send.</strong> Your email address, the two answers you choose, a note if you add one, and
-              the name and company the form shows before you send. The form suggests the name and company from your email
+              <strong>What you send.</strong> Your email address, the two answers you choose, a note if you add one,{" "}
+              {PHONE_DAY ? <>from {PHONE_DAY} a phone number if you choose to give one, </> : null}and the name and
+              company the form shows before you send. The form suggests the name and company from your email
               address (for example, priya.sharma@acme.in suggests Priya Sharma from Acme). The suggestion is made in your
               browser, nothing is looked up anywhere, and you can change or remove it before you send.
             </p>

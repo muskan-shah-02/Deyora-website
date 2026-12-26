@@ -10,7 +10,7 @@ The contact page (`/contact`) uses **Netlify Forms**. There is no backend to run
   URL-encoded, to `/__forms.html`. This is the method Netlify recommends for the
   Next.js runtime: post to a static file, not to a page the runtime renders.
 - The field names in the two files must match: `form-name`, `bot-field`
-  (a honeypot), `topic`, `need`, `email`, `name`, `company`, `subject`, `message`,
+  (a honeypot), `topic`, `need`, `email`, `name`, `company`, `phone`, `subject`, `message`,
   `persona`, `journey`, `referrer`, `utm`, `landing`. `subject` becomes the
   notification email's subject.
 - On a local preview (`localhost`), the form shows a notice and sends nothing.

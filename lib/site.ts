@@ -189,6 +189,14 @@ export const DOKYDOC_V2_RELEASE_DAY: string = "15 October 2026";
 /** Whether the release day above is filled. */
 export const DOKYDOC_V2_RELEASED = !DOKYDOC_V2_RELEASE_DAY.includes("{{");
 
+/**
+ * The day the contact form starts asking for an optional phone number (the founder, 26 Dec 2026: every enquiry should
+ * carry the visitor's details), as YYYY-MM-DD, India time. Empty: no phone box, and the privacy notice stays 2.0.
+ * A phone number is a new kind of personal data, so version 2.1 of the notice is on the page before the box is: set
+ * this to the day AFTER "push main for the website", and only once DokyDoc's Personal Data We Handle list says it too.
+ */
+export const PHONE_ASKED_FROM: string = "";
+
 /** The wording before the release day of version 2.0 of the DokyDoc documents, then the wording from that day. */
 export function untilDokyDocV2<T>(before: T, from: T): T {
   return DOKYDOC_V2_RELEASED ? from : before;

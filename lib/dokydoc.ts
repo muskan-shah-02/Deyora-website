@@ -14,7 +14,7 @@ import { company, DOKYDOC_V2_RELEASE_DAY, LEDGER, untilDokyDocV2, whenDemoUp } f
  * release day of version 2.0 of the DokyDoc documents (DOKYDOC_V2_RELEASE_DAY in lib/site.ts), and this date with them.
  */
 // The founder, 21 Dec 2026: /llms.txt now says DokyDoc the way dokydoc.com does since the relaunch.
-export const FACTS_UPDATED = "21 December 2026";
+export const FACTS_UPDATED = "25 December 2026";
 
 export const CAPABILITIES: [string, string][] = [
   ["Coverage matrix", "Requirement by requirement: linked, missing or not examined, with a separate report of what was never looked at."],
