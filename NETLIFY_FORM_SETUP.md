@@ -54,14 +54,19 @@ of the privacy notice promises ("How long we keep data").
 
 ## If an enquiry did not arrive
 
-Look in this order (25 Dec 2026, after a demo request did not reach the mailbox):
+Look in this order (26 Dec 2026, after a demo request was not seen):
 
-1. Netlify, **Forms → contact**, then switch the menu above the list to **Spam
+1. The company mailbox's **Newsletter** folder. Zoho Mail's built-in Smart
+   Filters (`ZMNewsletter`, `ZMNotification`) move some mail there by
+   themselves, and the form emails were found there on 26 Dec 2026. Fix, in
+   Zoho Mail: **Settings → Filters**, and turn the **Smart Filter** switch off
+   (https://www.zoho.com/mail/help/smart-filters.html). Then send a test.
+2. The mailbox's Spam folder: the sender is `formresponses@netlify.com`.
+   Add it to the mailbox's allowed senders.
+3. Netlify, **Forms → contact**, then switch the menu above the list to **Spam
    submissions**. Netlify emails only verified submissions, so one it doubts
    waits there in silence. Tick it, **Mark as verified**, and reply by hand.
-2. The company mailbox's Spam folder: the sender is `formresponses@netlify.com`.
-   Add it to the mailbox's allowed senders.
-3. **Notifications → Form submission notifications:** the company mailbox is
+4. **Notifications → Form submission notifications:** the company mailbox is
    still listed and confirmed.
 
 Check the Spam submissions list once a week.
