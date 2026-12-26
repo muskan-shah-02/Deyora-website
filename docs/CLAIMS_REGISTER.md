@@ -16,8 +16,9 @@ founder, 16 Oct 2026): the internal name of its brain, DokyBrain, appears on no
 public page, in no metadata, sitemap, alt text or /llms.txt; the rows below use
 it only to point at the product code. DokyDoc's checks on orders, invoices,
 payments and stock are live (since 15 Oct 2026): they are off for a company
-until Deyora switches them on, and no company can load its own records yet, so
-the site lists a company's own records under **Coming**, with no date. **No line
+until Deyora switches them on, or, since 21 Oct 2026, are on from its sign-up. A company
+can load its own records since 7 Dec 2026 (file storage), so from 26 Dec 2026 the site
+no longer lists them under **Coming**. **No line
 says a visitor can see the demo company until it is up on production** (a153;
 board task t204): those lines are behind `lib/demo.json` ("up": false), which is
 set to true only in the website push after t204 is done; "Book a demo" stays
@@ -63,14 +64,14 @@ request (16 Oct 2026). Sources are in dokydoc main `321fd50`.
 | "Stock running short": new orders above free stock | `mfg.demand_vs_inventory` (stock-out days; `detection.py:91-101`) |
 | "Software that misses the spec": a requirement nobody built, or code nobody asked for | The DokyDoc rows below (coverage matrix, reverse check) |
 | Each of these is a check DokyDoc runs; each finding shows the record behind it | All ten have passed their exams (`core/proven_checks.py:211-222`); the attention list as above |
-| Step 1: documents and code today; ERP exports on the demo company now, on your own company coming | The connector list `frontend/content/legal/subprocessors-and-connectors.md:115-125, 229-234`; `backend/app/brain/raw_log.py:167-182` (refused in production while storage is local, `.env.production.example:266`, and while the use is pending, `register_fragments/p1_17a.py:47-53`); `core/raw_log_allowance.py` `DEMO_COMPANY` |
+| Step 1: ERP exports, documents and code (corrected 26 Dec 2026; exports were "coming" until then) | The published List: "Export files", available; file storage live since 7 Dec 2026. Before that: The connector list `frontend/content/legal/subprocessors-and-connectors.md:115-125, 229-234`; `backend/app/brain/raw_log.py:167-182` (refused in production while storage is local, `.env.production.example:266`, and while the use is pending, `register_fragments/p1_17a.py:47-53`); `core/raw_log_allowance.py` `DEMO_COMPANY` |
 | Step 2: it compares them and lists only what doesn't add up | The checks and the attention list above |
 | Step 3: you decide; DokyDoc changes nothing in your ERP | `core/third_party_writes.py` (no write back to an ERP); §0 D11, D12 |
 | Who it is for: businesses that take orders (any industry), manufacturers (the deepest set of checks), software teams (DokyDoc's first job; use it today) | The general starter for an industry no pack covers (`packs/general/starters.py:3-21, 52-71`); the manufacturing pack (`packs/manufacturing/`); DokyDoc's self-serve sign-up (`frontend/app/register/page.tsx`) |
 | Live: DokyDoc for software, self-serve | DokyDoc rows below; `frontend/app/login/page.tsx:187-194` (the login page links to registration) |
 | Live: "DokyDoc for orders, invoices, payments and stock", running since 15 October 2026; "We switch it on for each company" until v1.8's final push; from the website push that sets `lib/dokydoc-home.json` live, "It is switched on for every company when it signs up" (`lib/site.ts` `LEDGER`; the founder's "ledger yes", 20 Oct 2026) | Deploy run 38729273597 of `321fd50`, 20:38:52 IST (deyora-hq board, Log row 285); every brain feature is `POLICY_OFF` and only the platform operator switches it on (`core/feature_gate.py:149-218`; `services/tenant_feature_service.py:10-14, 84-91`) |
 | Live: our demo company, a sample manufacturer with made-up records; we show it on request | `docs/founder_tasks_phase2/t203_demo_on_production.md:3-8, 52-88`; `services/demo_grant_service.py:10-25`. The site goes live only once the demo is up on production (t203) |
-| Coming: your own company's records; recording decisions and goals; Zoho Books, QuickBooks and HubSpot; alerts by email, Slack or Teams; signed reports you can send to a customer; more checks | Raw log as above; `register_fragments/p3_01.py:122-127`; the connector list ("Built, not available yet", :125, :238); `p3_05.py:57-63`, `p3_13.py:55`; `p2_10.py:67-72`, `p4_01.py:54-59`, `p4_04.py:22-28` (a signed report is a page the company prints and sends itself, `frontend/lib/verification-report-copy.ts` `NOTHING_SENT`); locked checks (`proven_checks.py:207-210`). No dates |
+| Coming: alerts in Slack or Teams; more checks. Moved out of "Coming" on 26 Dec 2026: own records (7 Dec); decisions and goals (`p3_01.py`, released 16 Oct, stored since 7 Dec); Zoho Books, QuickBooks Online, HubSpot and Zoho CRM (11 Dec, the published List); alerts by email (23 Dec, the published List, Zoho); signed reports (`p2_10.py`, released 20 Oct) | Slack and Teams: `PRODUCTION_PENDING_SURFACES`, `p3_13.py`. As written before 26 Dec: Raw log as above; `register_fragments/p3_01.py:122-127`; the connector list ("Built, not available yet", :125, :238); `p3_05.py:57-63`, `p3_13.py:55`; `p2_10.py:67-72`, `p4_01.py:54-59`, `p4_04.py:22-28` (a signed report is a page the company prints and sends itself, `frontend/lib/verification-report-copy.ts` `NOTHING_SENT`); locked checks (`proven_checks.py:207-210`). No dates |
 | Price: pay only for what you use, a wallet in rupees, the price before anything runs, no plans and no subscription | `frontend/app/billing/page.tsx:1474-1478` ("One product, no plans and no subscription… shows its price before it runs"). Not "no seats": a company has a user cap (`models/tenant.py` `max_users`, 10 by default; `licensed_seats` for a contract), and the product's copy guard says seats are enforced (`tests/test_false1_copy_is_a_contract.py:7, 48`) |
 | "Get started" goes to https://dokydoc.com (the product's home page); "Book a demo" goes to /contact?topic=demo, the topic "I'd like a DokyDoc demo"; the announcement bar, "DokyDoc now checks orders, invoices, payments and stock · Book a demo" | The founder's decision of 16 Oct 2026; `components/Conversation.tsx` (the "demo" topic); the announcement is true as the story's rows say |
 | The hero card: "3 of 48 open orders need you", a late supplier, an order shipped and not billed, a late payer over the limit | An illustration in code with made-up names and numbers, captioned "Illustration · made-up example"; the count carries its denominator (Rule 6) |
@@ -145,7 +146,7 @@ Each answer repeats claims already registered above, except these:
 | "Not live. It analyses when you start a run. With a GitHub or GitLab webhook, it also analyses the changed files each time code is pushed, paid from your wallet" | `api/endpoints/webhooks.py` (`_extract_github_push`, `_extract_gitlab_push`, `webhook_triggered_analysis`; line 75 notes a webhook run spends the tenant's wallet) |
 | Works on code written with AI tools, "whoever or whatever wrote it" | The code hosts and ZIP upload read the repository's files as they are; nothing in ingestion depends on who wrote the code |
 | Does not scan for vulnerabilities or run load tests | No such feature exists (CO-01 §2 feature list; capabilities above) |
-| "Nothing else is connected today" | The connector list above; accounting and CRM built but not switched on |
+| "Nothing else is connected today" | The connector list above. No longer shown since 15 Oct 2026; since 11 Dec 2026 Zoho Books, QuickBooks Online, HubSpot and Zoho CRM are available, read only (the published List) |
 | Does not settle disagreements with a vendor; a CXO signs off, DokyDoc never signs | Terms §2; sign-off row above |
 | "We have published no figures on rework cost, savings or speed" (llms.txt corrections) | This site carries none, and the claims check blocks unmeasured percentages and multipliers |
 
@@ -162,9 +163,9 @@ Each answer repeats claims already registered above, except these:
 |---|---|
 | No two-factor sign-in or company-wide login | SEC-02 IAM-02, IAM-04 |
 | No independent penetration test; no ISO 27001 or SOC 2 certification | SEC-02; SEC-03C §5 |
-| Hosted in Finland (EU); AI outside India; no India hosting | Board answer a60 (11 Oct 2026); SEC-03C §5; AI-01 §9 |
+| Hosted in Finland and Germany (EU); AI outside India; no India hosting | Board answer a60 (11 Oct 2026); the published List: Hetzner, Helsinki, and Google Cloud Storage, Frankfurt, since 7 Dec 2026; AI-01 §9 |
 | No published accuracy figure, because none has been measured on real customer projects | AI-03 "Gaps" |
-| Accounting and CRM connections built but not switched on | `api/endpoints/connectors.py:335-347`; CO-01 §9 |
+| Zoho CRM's answers not yet checked against a live account (corrected 26 Dec 2026: the line said the accounting and CRM connections were not switched on; they have been available since 11 Dec 2026) | The published Sub-processor and Connector List, Zoho CRM's card and the 23 Dec 2026 entry |
 
 ## DokyDoc for orders, invoices, payments and stock (/dokydoc#orders)
 
@@ -176,7 +177,7 @@ The rows of "The story" above hold. These add the rest of /dokydoc#orders. (In t
 | It raises findings and prepares options; it changes nothing in your ERP; a person decides and acts | `brain/prepared.py`; `core/third_party_writes.py` (no write back to an ERP); §0 D11, D12. The site does not say "never sends", because DokyDoc's merged pull-request comment is on by default (DokyDoc rows) |
 | Every figure is a count, with what it is counted out of ("6 of 47 open commitments") | Brain Health, "Every figure is a count, with what it is counted out of" (`frontend/lib/brain-health-copy.ts:113-114`); design Rule 6 |
 | Brain Health shows whether you can trust what DokyDoc says today; the weekly brief shows on screen what changed, what crossed the line and what it could not see | `frontend/lib/brain-health-copy.ts:113-114`; `frontend/lib/brief-copy.ts:30-31` |
-| Reading a company's own ERP exports and documents into it is coming, with no date | The story's rows above |
+| A company's own ERP exports are read from the files a person uploads (corrected 26 Dec 2026; it said "is coming") | The published List, "Export files": available |
 
 ## Works with TallyPrime reports (`lib/tally.ts`; /tally, the home page's band, the footer) — PREPARED, NOT LIVE
 
@@ -186,9 +187,9 @@ is live.** Until then `lib/tally.json` says `"live": false`: /tally answers 404,
 footer link and the sitemap entry are left out (`NEXT_PUBLIC_PREVIEW_TALLY=1` shows them in a review build only).
 Set it to true in the website push after release 2.3, never before. The facts are the five set out for release 2.3
 in the brief of 8 Dec 2026; the product's file and line references are added in the commit that sets the flag.
-**In that same push**, the lines that still say a company's own records are coming (`STORY.today`, `STORY.steps`,
-`STORY.coming` in `lib/story.ts`, read by /llms.txt, and this register's opening paragraph) must be brought into
-line, or the site says two different things.
+The lines that said a company's own records are coming (`STORY.today`, `STORY.steps`, `STORY.coming` in
+`lib/story.ts`, read by /llms.txt, `lib/personas.ts`, and this register's opening paragraph) were brought into line on
+26 Dec 2026.
 
 | Claim | Source |
 |---|---|

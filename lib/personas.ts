@@ -4,8 +4,7 @@
  * own browser; it reaches us only if they send us a message.
  *
  * Every line here must be true today (see docs/CLAIMS_REGISTER.md). DokyDoc's checks on orders and invoices
- * is live inside DokyDoc, switched on as `LEDGER` (lib/site.ts) says; on a
- * company's own records it is coming, and the copy says so (lib/story.ts).
+ * are live inside DokyDoc, switched on as `LEDGER` (lib/site.ts) says, on a company's own records.
  */
 import { DOKYDOC, LEDGER, productPage } from "@/lib/site";
 import { DEMO_HREF } from "@/lib/story";
@@ -37,7 +36,7 @@ export const PERSONAS: Persona[] = [
     sub: "Orders, delivery dates, payment terms and invoices sit in different places. DokyDoc puts them side by side and brings you the few things that need you, with the evidence. It prepares. You decide.",
     points: [
       ["What it looks for", "A supplier's dates that keep moving, orders shipped but not invoiced, a customer over their credit limit, two systems that disagree about one order."],
-      ["Today", "It runs on our demo company, with invented records. We show it on request. On your own records it is coming."],
+      ["Today", "It runs on your own company's records: the export files you upload, or an accounting or CRM app you connect."],
       ["Always", "You see the evidence behind every finding, and the decisions stay with your people."],
     ],
     primary: { label: "Book a demo", href: DEMO_HREF },
@@ -85,7 +84,7 @@ export const PERSONAS: Persona[] = [
     eyebrow: "For manufacturers",
     headline: "Every promise to a customer,",
     accent: "checked against the evidence.",
-    sub: "Orders, plants, suppliers, dispatch, invoices: the facts sit in a dozen places. DokyDoc puts them side by side and shows the few commitments that deserve your attention, each with its evidence. It runs today on our demo manufacturer, with invented records; on your own records it is coming.",
+    sub: "Orders, plants, suppliers, dispatch, invoices: the facts sit in a dozen places. DokyDoc puts them side by side and shows the few commitments that deserve your attention, each with its evidence. It runs on the export files you upload, or an accounting or CRM app you connect.",
     points: [
       ["What it looks for", "An order due before its inputs are on record, a customer's PO that differs from your sales order, a supplier slipping, a payment at risk."],
       ["Counted, never vague", "Every figure is a count, with what it is counted out of: “6 of 47 open commitments”, never just “delivery is at risk”."],

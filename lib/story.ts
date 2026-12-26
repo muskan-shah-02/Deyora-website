@@ -7,7 +7,7 @@
  * (dokydoc main 321fd50); docs/CLAIMS_REGISTER.md, "The story", gives the source of each. A sentence that becomes
  * true only with v1.8's final push does not go here.
  */
-import { DOKYDOC, DEMO_UP, LEDGER, whenDemoUp } from "@/lib/site";
+import { DOKYDOC, DEMO_UP, LEDGER } from "@/lib/site";
 
 export const DEMO_HREF = "/contact?topic=demo";
 
@@ -28,10 +28,7 @@ export const STORY = {
   accent: "All in one list.",
   line:
     "DokyDoc checks your orders, invoices, payments and stock against each other. It shows you only what doesn't match, with the record behind each one. You decide what to do.",
-  today: whenDemoUp(
-    "Today you can see it on our demo company, or use it on your software and its documents. Using it on your own company's records is coming.",
-    "Today you can use it on your software and its documents. Using it on your own company's orders, invoices, payments and stock is coming.",
-  ),
+  today: "Today you can use it on your own company's orders, invoices, payments and stock, and on your software and its documents.",
   problem: [
     "Your business runs on promises: a delivery date, a price, a payment term.",
     "The facts sit in your ERP, in Excel, in emails and on WhatsApp. Nobody checks them against each other, so you find out late, when a customer complains or money is lost.",
@@ -49,10 +46,7 @@ export const STORY = {
   steps: [
     {
       t: "Bring your records",
-      d: whenDemoUp(
-        "Your documents and code, today. Exports from your ERP, like orders, invoices and stock: on our demo company now, on your own company coming.",
-        "Your documents and code, today. Exports from your ERP, like orders, invoices and stock: coming.",
-      ),
+      d: "Exports from your ERP, like orders, invoices and stock. Your documents and code too.",
     },
     {
       t: "DokyDoc checks them",
@@ -68,7 +62,7 @@ export const STORY = {
       id: "business",
       t: "Businesses that take orders",
       note: "Any industry.",
-      status: whenDemoUp("See it on our demo", "Coming"),
+      status: "Use it today",
       problems: [
         "Late suppliers.",
         "Goods shipped but not billed.",
@@ -81,7 +75,7 @@ export const STORY = {
       id: "manufacturing",
       t: "Manufacturers",
       note: "Our deepest set of checks.",
-      status: whenDemoUp("See it on our demo", "Coming"),
+      status: "Use it today",
       problems: [
         "Customer POs that don't match your sales orders.",
         "Orders due before the materials are in.",
@@ -108,18 +102,14 @@ export const STORY = {
     ["DokyDoc for software", "Check your code against its documents. Sign up yourself at dokydoc.com."],
     [
       "DokyDoc for orders, invoices, payments and stock",
-      `Running since 15 October 2026. ${LEDGER.sentence}`,
+      `Running since 15 October 2026. ${LEDGER.sentence} You upload your export files, or connect Zoho Books, QuickBooks Online, HubSpot or Zoho CRM.`,
     ],
     ...(DEMO_UP
       ? [["Our demo company", "A sample manufacturer with made-up records. Book a demo and we will show you."]]
       : []),
   ] as [string, string][],
   coming: [
-    "Using it on your own company's records.",
-    "Recording your decisions and goals, and what happened after.",
-    "Connecting Zoho Books, QuickBooks and HubSpot.",
-    "Alerts by email, Slack or Teams.",
-    "Signed reports you can send to a customer.",
+    "Alerts in Slack or Teams.",
     "More checks.",
   ],
   pricing: "Pay only for what you use. Add money to a wallet in rupees, and see the price before anything runs. No plans and no subscription.",

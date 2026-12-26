@@ -35,7 +35,7 @@ export const CAPABILITIES: [string, string][] = [
 ];
 
 export const SECURITY: string[] = [
-  "Hosted on a server in Helsinki, Finland, in the EU. Connections to DokyDoc use TLS 1.2 or 1.3.",
+  "Hosted on a server in Helsinki, Finland, with uploaded files stored in Frankfurt, Germany, both in the EU. Connections to DokyDoc use TLS 1.2 or 1.3.",
   "Document text and connector tokens are encrypted in the database.",
   "Each organisation is kept separate, and automated tests check access across organisations before every release.",
   // From the release day, the AI promises of the version 2.0 documents, word for word (Section C, gap 89).
@@ -49,9 +49,9 @@ export const SECURITY: string[] = [
 export const LIMITS: string[] = [
   "Two-factor sign-in and company-wide login are not available yet.",
   "We have not yet had an independent penetration test, and we hold no ISO 27001 or SOC 2 certification.",
-  "Your data is hosted in Finland, in the EU, and AI processing happens outside India. Hosting in India is not available yet.",
+  "Your data is hosted in Finland and Germany, in the EU, and AI processing happens outside India. Hosting in India is not available yet.",
   "Results are estimates for a person to review. We publish no accuracy figure, because we have not yet measured one on real customer projects.",
-  "Accounting and CRM connections are built but not yet switched on.",
+  "Zoho CRM's answers have not yet been checked against a live Zoho CRM account.",
 ];
 
 /**
@@ -93,7 +93,7 @@ export const FAQ: { q: string; a: string }[] = [
     // it, so "Nothing else is connected today" goes until approved wording lists it.
     a: untilDokyDocV2(
       "Code from GitHub, GitLab (cloud or your own server), Bitbucket Cloud, a public repository link or a ZIP upload. Jira, to check tickets against the code and to create an issue when a person asks. Slack, to read messages from the channels you choose; DokyDoc posts nothing there. Accounting and CRM connections are built but not switched on. Nothing else is connected today.",
-      "Code from GitHub, GitLab (cloud or your own server), Bitbucket Cloud, a public repository link or a ZIP upload. Jira, to check tickets against the code and to create an issue when a person asks. Accounting and CRM connections are built but not switched on.",
+      "Code from GitHub, GitLab (cloud or your own server), Bitbucket Cloud, a public repository link or a ZIP upload. Jira, to check tickets against the code and to create an issue when a person asks. Zoho Books, QuickBooks Online, HubSpot and Zoho CRM, which DokyDoc only reads. Export files from your business systems, uploaded as CSV or Excel.",
     ),
   },
   {
@@ -112,7 +112,7 @@ export const FAQ: { q: string; a: string }[] = [
     q: "Where is my data, and does the AI learn from it?",
     a: untilDokyDocV2(
       "DokyDoc runs on a server in Helsinki, Finland, in the EU, and connections to it use TLS 1.2 or 1.3. Document text and connector tokens are encrypted in the database, and automated tests check before every release that one organisation cannot reach another's data. AI analysis uses Google's Gemini API on the paid tier, under which Google does not use your content to train its models, and DokyDoc trains no models of its own. Hosting in India is not available yet.",
-      "DokyDoc runs on a server in Helsinki, Finland, in the EU, and connections to it use TLS 1.2 or 1.3. Document text and connector tokens are encrypted in the database, and automated tests check before every release that one organisation cannot reach another's data. AI analysis uses Google's Gemini API on the paid tier. Under Google's terms for paid services, Google does not use prompts, including files such as documents and images, or responses to improve its products. Deyora does not train models across customers, and does not use Customer Content to improve results for any other customer. Deyora will not train or fine-tune an AI model on your organisation's Customer Content, even for your organisation alone, unless your organisation agrees in writing. Hosting in India is not available yet.",
+      "DokyDoc runs on a server in Helsinki, Finland, and the files you upload are stored in Frankfurt, Germany, both in the EU. Connections to it use TLS 1.2 or 1.3. Document text and connector tokens are encrypted in the database, and automated tests check before every release that one organisation cannot reach another's data. AI analysis uses Google's Gemini API on the paid tier. Under Google's terms for paid services, Google does not use prompts, including files such as documents and images, or responses to improve its products. Deyora does not train models across customers, and does not use Customer Content to improve results for any other customer. Deyora will not train or fine-tune an AI model on your organisation's Customer Content, even for your organisation alone, unless your organisation agrees in writing. Hosting in India is not available yet.",
     ),
   },
   {
@@ -122,8 +122,8 @@ export const FAQ: { q: string; a: string }[] = [
   {
     q: "Does DokyDoc check orders, invoices and payments?",
     a: whenDemoUp(
-      `Yes, since 15 October 2026, ${LEDGER.clause}. Today it runs on our demo manufacturer, Prathvel Engineering, with invented records, and we show it on request. Reading your own company's ERP exports and documents into it is coming. It has no separate sign-up: it is part of DokyDoc. By design it prepares and recommends, and a person decides and acts.`,
-      `Yes, since 15 October 2026, ${LEDGER.clause}. Reading your own company's ERP exports and documents into it is coming. It has no separate sign-up: it is part of DokyDoc. By design it prepares and recommends, and a person decides and acts.`,
+      `Yes, since 15 October 2026, ${LEDGER.clause}. Today it runs on our demo manufacturer, Prathvel Engineering, with invented records, and we show it on request. Your own company's ERP exports are read from the files a person uploads. It has no separate sign-up: it is part of DokyDoc. By design it prepares and recommends, and a person decides and acts.`,
+      `Yes, since 15 October 2026, ${LEDGER.clause}. Your own company's ERP exports are read from the files a person uploads. It has no separate sign-up: it is part of DokyDoc. By design it prepares and recommends, and a person decides and acts.`,
     ),
   },
   {

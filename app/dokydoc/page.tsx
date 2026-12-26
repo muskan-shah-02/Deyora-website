@@ -294,8 +294,7 @@ export default function DokyDocPage() {
               {DEMO_UP
                 ? " Today it runs on our demo manufacturer, Prathvel Engineering, with invented records, and we show it on request."
                 : ""}{" "}
-              Reading your own company&rsquo;s ERP exports and documents into it is coming, and we will not put a date on
-              this page until we can keep it.
+              You upload your own company&rsquo;s ERP exports, or connect an accounting or CRM app.
             </p>
             <div className="mt-8">
               <ButtonLink href={CTA.demo.href}>{CTA.demo.label}</ButtonLink>
