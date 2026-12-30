@@ -46,14 +46,6 @@ export const SECURITY: string[] = [
   "Changes to documents, repositories, users and integrations are recorded in an audit log that shows tampering.",
 ];
 
-export const LIMITS: string[] = [
-  "Two-factor sign-in and company-wide login are not available yet.",
-  "We have not yet had an independent penetration test, and we hold no ISO 27001 or SOC 2 certification.",
-  "Your data is hosted in Finland and Germany, in the EU, and AI processing happens outside India. Hosting in India is not available yet.",
-  "Results are estimates for a person to review. We publish no accuracy figure, because we have not yet measured one on real customer projects.",
-  "Zoho CRM's answers have not yet been checked against a live Zoho CRM account.",
-];
-
 /**
  * Straight answers. Written so that an assistant summarising us has a correct
  * sentence to quote, including on the points older descriptions got wrong.

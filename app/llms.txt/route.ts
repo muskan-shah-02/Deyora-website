@@ -1,7 +1,7 @@
 import { company, deyora, DOKYDOC, LEDGER, dokydocStatement, SITE_URL, DOKYDOC_V2_RELEASED, people, productPage } from "@/lib/site";
 import { STORY } from "@/lib/story";
 import { HOME } from "@/lib/home";
-import { CAPABILITIES, FACTS_UPDATED, FAQ, LIMITS, SECURITY } from "@/lib/dokydoc";
+import { CAPABILITIES, FACTS_UPDATED, FAQ, SECURITY } from "@/lib/dokydoc";
 
 /**
  * /llms.txt: a plain summary for AI assistants and search tools
@@ -78,10 +78,6 @@ Security and data:
 
 ${list(SECURITY)}
 
-What it does not do yet:
-
-${list(LIMITS)}
-
 ## Questions and answers
 
 ${FAQ.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
@@ -95,7 +91,7 @@ ${DOKYDOC_V2_RELEASED ? "" : "- DokyDoc connects only to the tools listed above.
 
 ## Links
 
-- [DokyDoc](${productPage().startsWith("http") ? productPage() : SITE_URL + productPage()}): what it does, how it works, pricing, security and current limits
+- [DokyDoc](${productPage().startsWith("http") ? productPage() : SITE_URL + productPage()}): what it does, how it works, pricing and security
 - [Straight answers](${productPage("faq").startsWith("http") ? productPage("faq") : SITE_URL + productPage("faq")}): the questions above, on the page
 - [About, vision and mission](${SITE_URL}/about): the company, the founder and how we build
 - [Contact](${SITE_URL}/contact): talk to the founder

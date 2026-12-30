@@ -157,7 +157,10 @@ Each answer repeats claims already registered above, except these:
 | DokyDoc reads the code whoever or whatever wrote it, and reports missing, not in any document and not examined | As above; the three finding kinds are the coverage matrix, the reverse check and the exposure report |
 | "Teams and agencies now write code with AI tools, fast and from short prompts" | A description of the market, not a claim about DokyDoc; no figure is attached |
 
-## What the site says DokyDoc does not do yet
+## Limits the site states
+
+The list "What it does not do yet" left the site and llms.txt on 30 Dec 2026 (the founder: only what the customer needs). The
+first four rows stay in the questions and answers. The last is on DokyDoc's published List alone. If a buyer asks, we say it.
 
 | Statement | Source |
 |---|---|

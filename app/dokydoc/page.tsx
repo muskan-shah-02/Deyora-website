@@ -1,6 +1,6 @@
 import { DEMO_UP, DOKYDOC, LEDGER, SITE_URL, dokydocStatement, untilDokyDocV2 } from "@/lib/site";
 import { CTA, STORY } from "@/lib/story";
-import { CAPABILITIES, FAQ, LIMITS, SECURITY } from "@/lib/dokydoc";
+import { CAPABILITIES, FAQ, SECURITY } from "@/lib/dokydoc";
 import { pageMeta } from "@/lib/meta";
 import { ArrowLink, ButtonLink, DokyDocMark, Eyebrow, Section, Status } from "@/components/ui";
 import { CommitmentsIllustration, CoverageIllustration } from "@/components/Illustrations";
@@ -390,7 +390,7 @@ export default function DokyDocPage() {
 
       {/* ── Security and your data ───────────────────────────── */}
       <Section labelledBy="security-title">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="max-w-3xl">
           <div data-reveal>
             <Eyebrow>Security and your data</Eyebrow>
             <h2 id="security-title" className="h-section mt-5">
@@ -409,25 +409,6 @@ export default function DokyDocPage() {
               <ArrowLink href={DOKYDOC.security}>dokydoc.com/security</ArrowLink>
             </div>
           </div>
-          <details data-reveal className="card group self-start p-8 sm:p-10">
-            <summary className="flex cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
-              <span>
-                <span className="block font-serif text-[26px]">What it does not do yet</span>
-                <span className="mt-2 block text-[15px] text-text-mute">Five limits. We would rather you hear them from us.</span>
-              </span>
-              <span aria-hidden="true" className="mt-2 font-mono text-[20px] text-text-mute transition-transform group-open:rotate-45">
-                +
-              </span>
-            </summary>
-            <ul className="mt-6 space-y-4 text-[15.5px] leading-relaxed text-text-soft">
-              {LIMITS.map((x) => (
-                <li key={x} className="flex gap-3">
-                  <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-dev" />
-                  <span>{x}</span>
-                </li>
-              ))}
-            </ul>
-          </details>
         </div>
       </Section>
 
@@ -439,9 +420,6 @@ export default function DokyDocPage() {
             <h2 id="faq-title" className="h-section mt-5">
               What DokyDoc is, and what it is not.
             </h2>
-            <p className="lede mt-6">
-              Including the questions people ask because they have read something about us that is no longer true.
-            </p>
           </div>
           <div data-reveal className="divide-y divide-paper-line border-y border-paper-line">
             {FAQ.map((f) => (
