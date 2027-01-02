@@ -112,7 +112,7 @@ export const STORY = {
     "Alerts in Slack or Teams.",
     "More checks.",
   ],
-  pricing: "Pay only for what you use. Add money to a wallet in rupees, and see the price before anything runs. No plans and no subscription.",
+  pricing: "Pay only for what you use. Add money to your AI balance in rupees. No plans and no subscription.",
   oneProduct:
     "DokyDoc is the company brain for your business: it checks your orders, invoices, payments and stock against each other.",
   /** Three short points under the headline, each true for any visitor today. */

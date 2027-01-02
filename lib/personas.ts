@@ -54,7 +54,7 @@ export const PERSONAS: Persona[] = [
     points: [
       ["Before you sign off", "See requirement by requirement what was delivered, in plain language, not code."],
       ["When the vendor says done", "Ask for the evidence. Each finding points to the document and the code behind it."],
-      ["What it costs", "Pay as you go, in rupees. The price is shown before anything runs."],
+      ["What it costs", "Pay as you go, in rupees, and only for what you use."],
     ],
     primary: { label: "Start on DokyDoc", href: DOKYDOC.home, dokydoc: true },
     secondary: { label: "How it works", href: productPage("how") },
@@ -103,7 +103,7 @@ export const PERSONAS: Persona[] = [
     accent: "for how companies run.",
     sub: "Deyora started where promises are easiest to check, in software delivery, with DokyDoc. DokyDoc now extends the same evidence-first engine to orders, suppliers and money, starting with manufacturing.",
     points: [
-      ["Live", "DokyDoc runs at dokydoc.com with self-serve sign-up and a prepaid wallet."],
+      ["Live", "DokyDoc runs at dokydoc.com with self-serve sign-up, and companies pay as they use it."],
       ["Built carefully", "About 9,000 automated tests run before every release, and a release cannot ship if they fail."],
       ["Live in DokyDoc", `Checks on orders, invoices and payments: in production since 15 October 2026, ${LEDGER.participle}, and shown today on our demo manufacturer.`],
     ],

@@ -160,7 +160,7 @@ export default function About() {
             ["Start from the problem", "We begin with a real problem a company has, not with what the technology can do. We build alongside conversations with the people who have the problem."],
             ["Evidence over confidence", "Every finding shows where it came from. What was not checked is labelled as not checked. We do not show a confidence percentage we cannot defend."],
             ["A person decides", "Our products observe, compare, recommend and prepare. They do not act in your systems on their own, and they never sign on your behalf."],
-            ["Cost in plain sight", "You see the price before anything runs. We use cheap methods first and AI where it is needed, which keeps the bill down."],
+            ["Cost in plain sight", "You pay only for what you use. We use cheap methods first and AI where it is needed, which keeps the bill down."],
             ["Say what is not built", "We do not sell what does not exist. Our product pages say what is live and what is not, and we keep that honest with automated checks."],
           ].map(([t, d], i) => (
             <li key={t} data-reveal className="card p-8">

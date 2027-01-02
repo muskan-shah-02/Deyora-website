@@ -333,17 +333,17 @@ export default function DokyDocPage() {
         <div className="max-w-3xl" data-reveal>
           <Eyebrow>Pricing</Eyebrow>
           <h2 id="pricing-title" className="h-section mt-5">
-            Pay for what you use. See the price first.
+            Pay for what you use.
           </h2>
         </div>
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
           <article data-reveal className="card flex flex-col p-8 sm:p-10">
             <p className="font-serif text-[30px]">Pay as you go</p>
-            <p className="mt-2 text-[16px] text-text-soft">A prepaid wallet in rupees, topped up through Razorpay.</p>
+            <p className="mt-2 text-[16px] text-text-soft">You add money to your AI balance in rupees, through Razorpay.</p>
             <ul className="mt-7 space-y-3 text-[15.5px] leading-relaxed">
               {[
                 "Every feature included. No plans and no subscription.",
-                "The price of each paid operation is shown before it runs, and anything your balance cannot cover is refused up front.",
+                "What your AI balance cannot cover is refused before it runs.",
                 "Spend limits per person and per month.",
                 "A GST tax invoice for every top-up.",
                 // From the release day of version 2.0, the Terms of Service's rule ("Fees, wallet and invoices").
